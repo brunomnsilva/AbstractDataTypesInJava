@@ -1,4 +1,9 @@
-package com.brunomnsilva.queue;
+package com.brunomnsilva.program.queue;
+
+import com.brunomnsilva.adt.queue.Queue;
+import com.brunomnsilva.adt.queue.QueueArrayList;
+import com.brunomnsilva.adt.queue.QueueCircularArray;
+import com.brunomnsilva.adt.queue.QueueLinkedList;
 
 import java.util.NoSuchElementException;
 import java.util.Scanner;

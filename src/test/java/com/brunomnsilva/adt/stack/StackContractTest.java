@@ -1,4 +1,4 @@
-package com.brunomnsilva.stack;
+package com.brunomnsilva.adt.stack;
 
 import org.junit.jupiter.api.Test;
 

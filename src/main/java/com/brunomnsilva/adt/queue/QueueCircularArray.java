@@ -1,25 +1,29 @@
-package com.brunomnsilva.queue;
+package com.brunomnsilva.adt.queue;
 
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 
 /**
- * Array-based {@link Queue} implementation.
+ * Circular array-based {@link Queue} implementation.
  *
- * <p>Elements are enqueued at the head of the array and dequeued from its
- * tail. Enqueueing therefore shifts all existing elements one position to
- * the right.</p>
+ * <p>The array is used as a ring: {@code head} identifies the front element
+ * and {@code tail} identifies the next free position. Both indices wrap
+ * around, so enqueueing and dequeueing are O(1) operations.</p>
  */
-public class QueueArrayList<E> implements Queue<E> {
+public class QueueCircularArray<E> implements Queue<E> {
 
     private static final int INITIAL_CAPACITY = 100;
 
     private E[] elements;
+    private int head;
+    private int tail;
     private int size;
 
     @SuppressWarnings("unchecked")
-    public QueueArrayList() {
+    public QueueCircularArray() {
         elements = (E[])new Object[INITIAL_CAPACITY];
+        head = 0;
+        tail = 0;
         size = 0;
     }
 
@@ -29,11 +33,8 @@ public class QueueArrayList<E> implements Queue<E> {
 
         ensureCapacity();
 
-        // Make room at index 0, shifting the existing elements to the right.
-        for (int i = size; i > 0; i--) {
-            elements[i] = elements[i - 1];
-        }
-        elements[0] = element;
+        elements[tail] = element;
+        tail = (tail + 1) % elements.length;
         size++;
     }
 
@@ -41,8 +42,9 @@ public class QueueArrayList<E> implements Queue<E> {
     public E dequeue() {
         if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
 
-        E element = elements[size - 1];
-        elements[size - 1] = null;
+        E element = elements[head];
+        elements[head] = null;
+        head = (head + 1) % elements.length;
         size--;
         shrink();
         return element;
@@ -52,7 +54,7 @@ public class QueueArrayList<E> implements Queue<E> {
     public E front() {
         if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
 
-        return elements[size - 1];
+        return elements[head];
     }
 
     @Override
@@ -67,7 +69,9 @@ public class QueueArrayList<E> implements Queue<E> {
 
     @Override
     public void clear() {
-        Arrays.fill(elements, 0, size, null);
+        Arrays.fill(elements, null);
+        head = 0;
+        tail = 0;
         size = 0;
         if(elements.length > INITIAL_CAPACITY) {
             elements = Arrays.copyOf(elements, INITIAL_CAPACITY);
@@ -81,9 +85,9 @@ public class QueueArrayList<E> implements Queue<E> {
     @Override
     public String toString() {
         StringBuilder result = new StringBuilder("[");
-        for (int i = size - 1; i >= 0; i--) {
-            result.append(elements[i]);
-            if (i > 0) {
+        for (int i = 0; i < size; i++) {
+            result.append(elements[(head + i) % elements.length]);
+            if (i < size - 1) {
                 result.append(", ");
             }
         }
@@ -92,7 +96,7 @@ public class QueueArrayList<E> implements Queue<E> {
 
     private void ensureCapacity() {
         if(size >= elements.length) {
-            elements = Arrays.copyOf(elements, elements.length * 2);
+            resize(elements.length * 2);
         }
     }
 
@@ -102,7 +106,18 @@ public class QueueArrayList<E> implements Queue<E> {
      */
     private void shrink() {
         if(elements.length > INITIAL_CAPACITY && size <= elements.length / 4) {
-            elements = Arrays.copyOf(elements, Math.max(INITIAL_CAPACITY, elements.length / 2));
+            resize(Math.max(INITIAL_CAPACITY, elements.length / 2));
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void resize(int capacity) {
+        E[] newElements = (E[])new Object[capacity];
+        for (int i = 0; i < size; i++) {
+            newElements[i] = elements[(head + i) % elements.length];
+        }
+        elements = newElements;
+        head = 0;
+        tail = size;
     }
 }

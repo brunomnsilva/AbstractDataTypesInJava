@@ -1,4 +1,8 @@
-package com.brunomnsilva.stack;
+package com.brunomnsilva.program.stack;
+
+import com.brunomnsilva.adt.stack.Stack;
+import com.brunomnsilva.adt.stack.StackArrayList;
+import com.brunomnsilva.adt.stack.StackLinkedList;
 
 import java.util.Locale;
 

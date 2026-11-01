@@ -1,4 +1,4 @@
-package com.brunomnsilva.stack;
+package com.brunomnsilva.adt.stack;
 
 class StackArrayListTest extends StackContractTest {
 

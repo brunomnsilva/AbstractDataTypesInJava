@@ -4,6 +4,8 @@ Teaching repository for an introductory course on abstract data types (ADTs).
 
 An ADT describes *what* a collection does, independently of *how* it is implemented. This repository pairs each ADT contract (a Java interface) with one or more implementations backed by different data structures, so the same behavior can be compared across implementations.
 
+ADT contracts and implementations live under `com.brunomnsilva.adt.*`; runnable programs live under `com.brunomnsilva.program.*`.
+
 ## Requirements
 
 - JDK 21
@@ -25,8 +27,8 @@ Compile and run the Stack demo:
 
 ```bash
 ./mvnw compile
-java -cp target/classes com.brunomnsilva.stack.StackDemo
-java -cp target/classes com.brunomnsilva.stack.StackDemo 200000
+java -cp target/classes com.brunomnsilva.program.stack.StackDemo
+java -cp target/classes com.brunomnsilva.program.stack.StackDemo 200000
 ```
 
 `StackDemo` accepts an optional element count (default: 100,000). It prints a small LIFO example and then compares `StackArrayList` and `StackLinkedList` using push/pop timings, the stack size, the top value, a checksum and the final empty state. The demo also verifies that all elements are popped in LIFO order.
@@ -36,7 +38,7 @@ Timings are indicative only: they include JIT warm-up effects, boxing and memory
 Run the interactive console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.stack.StackConsole
+java -cp target/classes com.brunomnsilva.program.stack.StackConsole
 ```
 
 `StackConsole` lets you choose an implementation and then interactively push, pop, peek and clear elements. The current stack and its size are shown after every operation.
@@ -44,8 +46,8 @@ java -cp target/classes com.brunomnsilva.stack.StackConsole
 Run the queue demo:
 
 ```bash
-java -cp target/classes com.brunomnsilva.queue.QueueDemo
-java -cp target/classes com.brunomnsilva.queue.QueueDemo 20000
+java -cp target/classes com.brunomnsilva.program.queue.QueueDemo
+java -cp target/classes com.brunomnsilva.program.queue.QueueDemo 20000
 ```
 
 `QueueDemo` accepts an optional element count (default: 10,000) and compares `QueueArrayList`, `QueueCircularArray` and `QueueLinkedList`. Timings are indicative; in particular, `QueueArrayList` shifts elements on every enqueue.
@@ -53,7 +55,7 @@ java -cp target/classes com.brunomnsilva.queue.QueueDemo 20000
 Run the interactive queue console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.queue.QueueConsole
+java -cp target/classes com.brunomnsilva.program.queue.QueueConsole
 ```
 
 `QueueConsole` lets you choose an implementation and then enqueue, dequeue, inspect the front and clear elements. The current queue and its size are shown after every operation.
@@ -62,39 +64,43 @@ java -cp target/classes com.brunomnsilva.queue.QueueConsole
 
 ```text
 src/main/java/com/brunomnsilva/
+├── adt/
+│   ├── stack/
+│   │   ├── Stack.java              ADT contract
+│   │   ├── StackArrayList.java     array-based implementation
+│   │   └── StackLinkedList.java    linked-node implementation
+│   ├── queue/
+│   │   ├── Queue.java              FIFO ADT contract
+│   │   ├── QueueArrayList.java     array implementation with head insertion
+│   │   ├── QueueCircularArray.java circular array implementation
+│   │   └── QueueLinkedList.java    doubly-linked list with sentinels
+│   ├── list/
+│   │   └── List.java               placeholder for a future topic
+│   └── map/
+│       └── Map.java                placeholder for a future topic
+└── program/
+    ├── stack/
+    │   ├── StackDemo.java          side-by-side comparison
+    │   └── StackConsole.java       interactive console
+    └── queue/
+        ├── QueueDemo.java          side-by-side comparison
+        └── QueueConsole.java       interactive console
+
+src/test/java/com/brunomnsilva/adt/
 ├── stack/
-│   ├── Stack.java              ADT contract
-│   ├── StackArrayList.java     array-based implementation
-│   ├── StackLinkedList.java    linked-node implementation
-│   ├── StackDemo.java          side-by-side comparison
-│   └── StackConsole.java       interactive console
-├── queue/
-│   ├── Queue.java              FIFO ADT contract
-│   ├── QueueArrayList.java     array implementation with head insertion
-│   ├── QueueCircularArray.java circular array implementation
-│   ├── QueueLinkedList.java    doubly-linked list with sentinels
-│   ├── QueueDemo.java          side-by-side comparison
-│   └── QueueConsole.java       interactive console
-├── list/
-│   └── List.java               placeholder for a future topic
-└── map/
-    └── Map.java                placeholder for a future topic
-
-src/test/java/com/brunomnsilva/stack/
-├── StackContractTest.java      shared behavioral tests
-├── StackArrayListTest.java     runs the contract against the array implementation
-└── StackLinkedListTest.java    runs the contract against the linked implementation
-
-src/test/java/com/brunomnsilva/queue/
-├── QueueContractTest.java      shared behavioral tests
-├── QueueArrayListTest.java     runs the contract against the head-insertion array
-├── QueueCircularArrayTest.java runs the contract against the circular array
-└── QueueLinkedListTest.java    runs the contract against the linked list
+│   ├── StackContractTest.java      shared behavioral tests
+│   ├── StackArrayListTest.java     runs the contract against the array implementation
+│   └── StackLinkedListTest.java    runs the contract against the linked implementation
+└── queue/
+    ├── QueueContractTest.java      shared behavioral tests
+    ├── QueueArrayListTest.java     runs the contract against the head-insertion array
+    ├── QueueCircularArrayTest.java runs the contract against the circular array
+    └── QueueLinkedListTest.java    runs the contract against the linked list
 ```
 
 ## The Stack ADT
 
-`com.brunomnsilva.stack.Stack<E>` models a Last-In-First-Out (LIFO) collection.
+`com.brunomnsilva.adt.stack.Stack<E>` models a Last-In-First-Out (LIFO) collection.
 
 | Operation | Behavior |
 | --- | --- |

@@ -1,4 +1,4 @@
-package com.brunomnsilva.stack;
+package com.brunomnsilva.adt.stack;
 
 import java.util.Arrays;
 import java.util.NoSuchElementException;

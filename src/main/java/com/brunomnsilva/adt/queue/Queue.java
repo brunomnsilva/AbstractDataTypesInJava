@@ -1,4 +1,4 @@
-package com.brunomnsilva.queue;
+package com.brunomnsilva.adt.queue;
 
 import java.util.NoSuchElementException;
 
