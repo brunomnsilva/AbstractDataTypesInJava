@@ -32,6 +32,7 @@ public class StackArrayList<E> implements Stack<E> {
         E element = elements[size - 1];
         elements[size - 1] = null;
         size--;
+        shrink();
         return element;
     }
 
@@ -80,6 +81,16 @@ public class StackArrayList<E> implements Stack<E> {
     private void ensureCapacity() {
         if(size >= elements.length) {
             elements = Arrays.copyOf(elements, elements.length * 2);
+        }
+    }
+
+    /**
+     * Halves the capacity when the array is at most 25% occupied, never
+     * going below the initial capacity.
+     */
+    private void shrink() {
+        if(elements.length > INITIAL_CAPACITY && size <= elements.length / 4) {
+            elements = Arrays.copyOf(elements, Math.max(INITIAL_CAPACITY, elements.length / 2));
         }
     }
 }

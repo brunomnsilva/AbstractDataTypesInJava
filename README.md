@@ -94,12 +94,13 @@ Contract details:
 | Operation | `StackArrayList` | `StackLinkedList` |
 | --- | --- | --- |
 | `push` | O(1) amortized | O(1) |
-| `pop`, `peek` | O(1) | O(1) |
+| `pop` | O(1) amortized | O(1) |
+| `peek` | O(1) | O(1) |
 | `size`, `isEmpty` | O(1) | O(1) |
 | `clear` | O(n) | O(1) |
 | Space | O(n), with up to 2x capacity slack | O(n), with one node per element |
 
-`StackArrayList` stores elements in a resizable array. The array starts with capacity 100 and doubles when full, which gives amortized constant-time pushes. `clear()` nulls the used slots so that removed elements can be garbage-collected, then shrinks the array back to the initial capacity.
+`StackArrayList` stores elements in a resizable array. The array starts with capacity 100 and doubles when full, which gives amortized constant-time pushes. After a pop, if the array is at most 25% occupied, its capacity is halved, but never below the initial capacity. `clear()` nulls the used slots so that removed elements can be garbage-collected, then shrinks the array back to the initial capacity.
 
 `StackLinkedList` stores one node per element, with each node referencing the element below it. Pushing and popping only update the head reference, so no resizing is required. `clear()` simply drops the head reference and lets the garbage collector reclaim the chain.
 
