@@ -68,6 +68,24 @@ public class QueueLinkedList<E> implements Queue<E> {
         size = 0;
     }
 
+    /**
+     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
+     * An empty queue is represented as {@code []}.
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder("[");
+        Node<E> current = header.next;
+        while (current != trailer) {
+            result.append(current.element);
+            if (current.next != trailer) {
+                result.append(", ");
+            }
+            current = current.next;
+        }
+        return result.append("]").toString();
+    }
+
     private static class Node<E> {
         private final E element;
         private Node<E> prev;

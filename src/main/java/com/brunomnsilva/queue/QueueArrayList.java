@@ -74,6 +74,22 @@ public class QueueArrayList<E> implements Queue<E> {
         }
     }
 
+    /**
+     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
+     * An empty queue is represented as {@code []}.
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder("[");
+        for (int i = size - 1; i >= 0; i--) {
+            result.append(elements[i]);
+            if (i > 0) {
+                result.append(", ");
+            }
+        }
+        return result.append("]").toString();
+    }
+
     private void ensureCapacity() {
         if(size >= elements.length) {
             elements = Arrays.copyOf(elements, elements.length * 2);

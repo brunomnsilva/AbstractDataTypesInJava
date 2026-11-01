@@ -41,6 +41,23 @@ java -cp target/classes com.brunomnsilva.stack.StackConsole
 
 `StackConsole` lets you choose an implementation and then interactively push, pop, peek and clear elements. The current stack and its size are shown after every operation.
 
+Run the queue demo:
+
+```bash
+java -cp target/classes com.brunomnsilva.queue.QueueDemo
+java -cp target/classes com.brunomnsilva.queue.QueueDemo 20000
+```
+
+`QueueDemo` accepts an optional element count (default: 10,000) and compares `QueueArrayList`, `QueueCircularArray` and `QueueLinkedList`. Timings are indicative; in particular, `QueueArrayList` shifts elements on every enqueue.
+
+Run the interactive queue console:
+
+```bash
+java -cp target/classes com.brunomnsilva.queue.QueueConsole
+```
+
+`QueueConsole` lets you choose an implementation and then enqueue, dequeue, inspect the front and clear elements. The current queue and its size are shown after every operation.
+
 ## Project layout
 
 ```text
@@ -55,7 +72,9 @@ src/main/java/com/brunomnsilva/
 │   ├── Queue.java              FIFO ADT contract
 │   ├── QueueArrayList.java     array implementation with head insertion
 │   ├── QueueCircularArray.java circular array implementation
-│   └── QueueLinkedList.java    doubly-linked list with sentinels
+│   ├── QueueLinkedList.java    doubly-linked list with sentinels
+│   ├── QueueDemo.java          side-by-side comparison
+│   └── QueueConsole.java       interactive console
 ├── list/
 │   └── List.java               placeholder for a future topic
 └── map/
@@ -93,7 +112,7 @@ Contract details:
 - `pop()` and `peek()` throw `NoSuchElementException` when the stack is empty.
 - The contract does not expose capacity or internal storage.
 
-## Implementations and complexity
+## Stack implementations and complexity
 
 | Operation | `StackArrayList` | `StackLinkedList` |
 | --- | --- | --- |
@@ -110,13 +129,30 @@ Contract details:
 
 Both implementations override `toString()` to display elements from top to bottom, for example `[3, 2, 1]`; an empty stack is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Stack` contract.
 
+## Queue implementations and complexity
+
+| Operation | `QueueArrayList` | `QueueCircularArray` | `QueueLinkedList` |
+| --- | --- | --- | --- |
+| `enqueue` | O(n) | O(1) amortized | O(1) |
+| `dequeue`, `front` | O(1) amortized | O(1) amortized | O(1) |
+| `size`, `isEmpty` | O(1) | O(1) | O(1) |
+| `clear` | O(n) | O(n) | O(1) |
+| Space | O(n), up to 2x capacity slack | O(n), up to 2x capacity slack | O(n), one node per element |
+
+`QueueArrayList` inserts new elements at index 0 and removes from the end of the used range; enqueueing therefore shifts all existing elements. `QueueCircularArray` uses wrapping `head` and `tail` indices and compacts the elements into FIFO order when resizing. `QueueLinkedList` uses header and trailer sentinels, enqueueing before the trailer and dequeueing after the header.
+
+All queue implementations override `toString()` to display elements from front to rear, for example `[1, 2, 3]`; an empty queue is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Queue` contract.
+
 ## Tests
 
-The test suite is organized around the Stack contract:
+The test suite is organized around the Stack and Queue contracts:
 
-- `StackContractTest` contains the behavioral tests and is implementation-independent.
-- `StackArrayListTest` and `StackLinkedListTest` run the same suite against each implementation.
-- The randomized test compares both implementations against `java.util.ArrayDeque` as a reference model, using a fixed seed for reproducibility.
+- `StackContractTest` contains the Stack behavioral tests and is implementation-independent.
+- `StackArrayListTest` and `StackLinkedListTest` run the same suite against each Stack implementation.
+- `QueueContractTest` contains the Queue behavioral tests and is implementation-independent.
+- `QueueArrayListTest`, `QueueCircularArrayTest` and `QueueLinkedListTest` run the Queue suite against each implementation.
+- `QueueCircularArrayTest` also includes a wrap-around test that forces both `head` and `tail` to cross the array bounds.
+- The randomized tests compare each implementation against `java.util.ArrayDeque` as a reference model, using a fixed seed for reproducibility.
 
 Run all tests with:
 
@@ -124,8 +160,8 @@ Run all tests with:
 ./mvnw test
 ```
 
-The tests use only the public `Stack` contract, so they do not depend on internal arrays, nodes or capacity.
+The contract tests use only the public `Stack` and `Queue` interfaces, so they do not depend on internal arrays, nodes or capacity.
 
 ## Roadmap
 
-The `Queue` contract and three implementations are now in place: a head-insertion array, a circular array and a doubly-linked list with sentinels, all covered by the shared contract tests. A queue demo and the `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
+The `Queue` contract, its three implementations, the comparison demo and the interactive console are now in place. The `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.

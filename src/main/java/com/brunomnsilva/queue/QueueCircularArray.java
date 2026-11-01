@@ -78,6 +78,22 @@ public class QueueCircularArray<E> implements Queue<E> {
         }
     }
 
+    /**
+     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
+     * An empty queue is represented as {@code []}.
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder("[");
+        for (int i = 0; i < size; i++) {
+            result.append(elements[(head + i) % elements.length]);
+            if (i < size - 1) {
+                result.append(", ");
+            }
+        }
+        return result.append("]").toString();
+    }
+
     private void ensureCapacity() {
         if(size >= elements.length) {
             resize(elements.length * 2);
