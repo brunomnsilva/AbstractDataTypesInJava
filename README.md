@@ -75,7 +75,9 @@ src/main/java/com/brunomnsilva/
 │   │   ├── QueueCircularArray.java circular array implementation
 │   │   └── QueueLinkedList.java    doubly-linked list with sentinels
 │   ├── list/
-│   │   └── List.java               index-based ADT contract
+│   │   ├── List.java               index-based ADT contract
+│   │   ├── ListArrayList.java      array-based implementation
+│   │   └── ListLinkedList.java     doubly-linked list with sentinels
 │   └── map/
 │       └── Map.java                placeholder for a future topic
 └── program/
@@ -91,11 +93,15 @@ src/test/java/com/brunomnsilva/adt/
 │   ├── StackContractTest.java      shared behavioral tests
 │   ├── StackArrayListTest.java     runs the contract against the array implementation
 │   └── StackLinkedListTest.java    runs the contract against the linked implementation
-└── queue/
-    ├── QueueContractTest.java      shared behavioral tests
-    ├── QueueArrayListTest.java     runs the contract against the head-insertion array
-    ├── QueueCircularArrayTest.java runs the contract against the circular array
-    └── QueueLinkedListTest.java    runs the contract against the linked list
+├── queue/
+│   ├── QueueContractTest.java      shared behavioral tests
+│   ├── QueueArrayListTest.java     runs the contract against the head-insertion array
+│   ├── QueueCircularArrayTest.java runs the contract against the circular array
+│   └── QueueLinkedListTest.java    runs the contract against the linked list
+└── list/
+    ├── ListContractTest.java       shared behavioral tests
+    ├── ListArrayListTest.java      runs the contract against the array implementation
+    └── ListLinkedListTest.java     runs the contract against the linked implementation
 ```
 
 ## The Stack ADT
@@ -149,16 +155,58 @@ Both implementations override `toString()` to display elements from top to botto
 
 All queue implementations override `toString()` to display elements from front to rear, for example `[1, 2, 3]`; an empty queue is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Queue` contract.
 
+## The List ADT
+
+`com.brunomnsilva.adt.list.List<E>` models an ordered collection in which each element is identified by its index.
+
+| Operation | Behavior |
+| --- | --- |
+| `add(E element)` | Appends an element at the end of the list. |
+| `add(int index, E element)` | Inserts an element at the given index, shifting the following elements to the right. |
+| `get(int index)` | Returns the element at the given index without removing it. |
+| `set(int index, E element)` | Replaces the element at the given index and returns the previous one. |
+| `remove(int index)` | Removes and returns the element at the given index, shifting the following elements to the left. |
+| `size()` | Returns the number of elements. |
+| `isEmpty()` | Returns `true` when the list contains no elements. |
+| `clear()` | Removes all elements, leaving the list empty. |
+
+Contract details:
+
+- Elements are kept in insertion order; the first element has index 0.
+- Duplicate elements are allowed.
+- `null` elements are rejected with `IllegalArgumentException`.
+- `add(int, E)` accepts indices from 0 to `size()`; the other indexed operations accept 0 to `size() - 1` and throw `IndexOutOfBoundsException` otherwise.
+- Searching is deliberately not part of the contract: finding an element is client logic built on `get` and `size`.
+
+## List implementations and complexity
+
+| Operation | `ListArrayList` | `ListLinkedList` |
+| --- | --- | --- |
+| `add(E)` (append) | O(1) amortized | O(1) |
+| `add(int, E)`, `remove(int)` | O(n) | O(n) to locate, O(1) to relink |
+| `get`, `set` | O(1) | O(n) |
+| `size`, `isEmpty` | O(1) | O(1) |
+| `clear` | O(n) | O(1) |
+| Space | O(n), up to 2x capacity slack | O(n), one node per element |
+
+`ListArrayList` stores elements in a resizable array that follows the same growth and shrink policy as `StackArrayList`: capacity doubles when full and halves at 25% occupancy, never below the initial capacity. Inserting or removing at an arbitrary index shifts the affected part of the array, so only appending and indexed access are constant time.
+
+`ListLinkedList` uses header and trailer sentinels. Appending inserts before the trailer in constant time, while any other index requires walking from the header, so indexed access is linear. Once a node has been located, inserting or removing it is constant time.
+
+Both implementations override `toString()` to display elements from first to last, for example `[1, 2, 3]`; an empty list is shown as `[]`. This is a convenience for visualization and debugging, not part of the `List` contract.
+
 ## Tests
 
-The test suite is organized around the Stack and Queue contracts:
+The test suite is organized around the Stack, Queue and List contracts:
 
 - `StackContractTest` contains the Stack behavioral tests and is implementation-independent.
 - `StackArrayListTest` and `StackLinkedListTest` run the same suite against each Stack implementation.
 - `QueueContractTest` contains the Queue behavioral tests and is implementation-independent.
 - `QueueArrayListTest`, `QueueCircularArrayTest` and `QueueLinkedListTest` run the Queue suite against each implementation.
 - `QueueCircularArrayTest` also includes a wrap-around test that forces both `head` and `tail` to cross the array bounds.
-- The randomized tests compare each implementation against `java.util.ArrayDeque` as a reference model, using a fixed seed for reproducibility.
+- `ListContractTest` contains the List behavioral tests and is implementation-independent.
+- `ListArrayListTest` and `ListLinkedListTest` run the List suite against each implementation.
+- The randomized tests compare each implementation against a reference model from the JDK, using a fixed seed for reproducibility: `java.util.ArrayDeque` for Stack and Queue, and `java.util.ArrayList` for List.
 
 Run all tests with:
 
@@ -166,8 +214,8 @@ Run all tests with:
 ./mvnw test
 ```
 
-The contract tests use only the public `Stack` and `Queue` interfaces, so they do not depend on internal arrays, nodes or capacity.
+The contract tests use only the public `Stack`, `Queue` and `List` interfaces, so they do not depend on internal arrays, nodes or capacity.
 
 ## Roadmap
 
-The `Queue` contract, its three implementations, the comparison demo and the interactive console are now in place. The `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
+The `Stack` and `Queue` topics are complete, including comparison demos and interactive consoles. The `List` contract and its two implementations are now covered by the shared behavioral tests; a list demo and console will follow, and then the `Map` topic, using the same structure.
