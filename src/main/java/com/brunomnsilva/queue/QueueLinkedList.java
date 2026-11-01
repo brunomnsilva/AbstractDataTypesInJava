@@ -1,0 +1,82 @@
+package com.brunomnsilva.queue;
+
+import java.util.NoSuchElementException;
+
+/**
+ * Doubly-linked {@link Queue} implementation with header and trailer sentinels.
+ *
+ * <p>The sentinels remove the need for special cases when enqueueing into an
+ * empty queue or dequeueing the last element.</p>
+ */
+public class QueueLinkedList<E> implements Queue<E> {
+
+    private final Node<E> header;
+    private final Node<E> trailer;
+    private int size;
+
+    public QueueLinkedList() {
+        header = new Node<>(null, null, null);
+        trailer = new Node<>(null, null, null);
+        header.next = trailer;
+        trailer.prev = header;
+        size = 0;
+    }
+
+    @Override
+    public void enqueue(E element) {
+        if(element == null) throw new IllegalArgumentException("This queue does not accept null elements.");
+
+        Node<E> node = new Node<>(element, trailer.prev, trailer);
+        trailer.prev.next = node;
+        trailer.prev = node;
+        size++;
+    }
+
+    @Override
+    public E dequeue() {
+        if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
+
+        Node<E> first = header.next;
+        E element = first.element;
+        header.next = first.next;
+        first.next.prev = header;
+        size--;
+        return element;
+    }
+
+    @Override
+    public E front() {
+        if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
+
+        return header.next.element;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    @Override
+    public int size() {
+        return size;
+    }
+
+    @Override
+    public void clear() {
+        header.next = trailer;
+        trailer.prev = header;
+        size = 0;
+    }
+
+    private static class Node<E> {
+        private final E element;
+        private Node<E> prev;
+        private Node<E> next;
+
+        Node(E element, Node<E> prev, Node<E> next) {
+            this.element = element;
+            this.prev = prev;
+            this.next = next;
+        }
+    }
+}

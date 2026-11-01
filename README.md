@@ -54,7 +54,8 @@ src/main/java/com/brunomnsilva/
 ├── queue/
 │   ├── Queue.java              FIFO ADT contract
 │   ├── QueueArrayList.java     array implementation with head insertion
-│   └── QueueCircularArray.java circular array implementation
+│   ├── QueueCircularArray.java circular array implementation
+│   └── QueueLinkedList.java    doubly-linked list with sentinels
 ├── list/
 │   └── List.java               placeholder for a future topic
 └── map/
@@ -68,7 +69,8 @@ src/test/java/com/brunomnsilva/stack/
 src/test/java/com/brunomnsilva/queue/
 ├── QueueContractTest.java      shared behavioral tests
 ├── QueueArrayListTest.java     runs the contract against the head-insertion array
-└── QueueCircularArrayTest.java runs the contract against the circular array
+├── QueueCircularArrayTest.java runs the contract against the circular array
+└── QueueLinkedListTest.java    runs the contract against the linked list
 ```
 
 ## The Stack ADT
@@ -126,4 +128,4 @@ The tests use only the public `Stack` contract, so they do not depend on interna
 
 ## Roadmap
 
-The `Queue` contract and two implementations are now in place: a head-insertion array and a circular array, both covered by the shared contract tests. A linked implementation, a queue demo, and the `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
+The `Queue` contract and three implementations are now in place: a head-insertion array, a circular array and a doubly-linked list with sentinels, all covered by the shared contract tests. A queue demo and the `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
