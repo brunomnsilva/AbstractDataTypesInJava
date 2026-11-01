@@ -52,7 +52,7 @@ src/main/java/com/brunomnsilva/
 │   ├── StackDemo.java          side-by-side comparison
 │   └── StackConsole.java       interactive console
 ├── queue/
-│   └── Queue.java              placeholder for a future topic
+│   └── Queue.java              FIFO ADT contract
 ├── list/
 │   └── List.java               placeholder for a future topic
 └── map/
@@ -118,4 +118,4 @@ The tests use only the public `Stack` contract, so they do not depend on interna
 
 ## Roadmap
 
-The `Queue`, `List` and `Map` packages currently contain placeholder interfaces. They will be developed as the course progresses, following the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
+The `Queue` contract is now defined; its implementations, tests and demo will follow. The `List` and `Map` packages still contain placeholder interfaces. Future topics will follow the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
