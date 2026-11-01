@@ -60,6 +60,23 @@ java -cp target/classes com.brunomnsilva.program.queue.QueueConsole
 
 `QueueConsole` lets you choose an implementation and then enqueue, dequeue, inspect the front and clear elements. The current queue and its size are shown after every operation.
 
+Run the list demo:
+
+```bash
+java -cp target/classes com.brunomnsilva.program.list.ListDemo
+java -cp target/classes com.brunomnsilva.program.list.ListDemo 20000
+```
+
+`ListDemo` accepts an optional element count (default: 10,000) and compares `ListArrayList` and `ListLinkedList`. It times appending, indexed access and removing from the front. Timings are indicative; in particular, `ListLinkedList` has to walk its nodes to reach an index.
+
+Run the interactive list console:
+
+```bash
+java -cp target/classes com.brunomnsilva.program.list.ListConsole
+```
+
+`ListConsole` lets you choose an implementation and then append, insert, read, replace, remove and clear elements by index. The current list and its size are shown after every operation.
+
 ## Project layout
 
 ```text
@@ -84,9 +101,12 @@ src/main/java/com/brunomnsilva/
     ├── stack/
     │   ├── StackDemo.java          side-by-side comparison
     │   └── StackConsole.java       interactive console
-    └── queue/
-        ├── QueueDemo.java          side-by-side comparison
-        └── QueueConsole.java       interactive console
+    ├── queue/
+    │   ├── QueueDemo.java          side-by-side comparison
+    │   └── QueueConsole.java       interactive console
+    └── list/
+        ├── ListDemo.java           side-by-side comparison
+        └── ListConsole.java        interactive console
 
 src/test/java/com/brunomnsilva/adt/
 ├── stack/
@@ -218,4 +238,4 @@ The contract tests use only the public `Stack`, `Queue` and `List` interfaces, s
 
 ## Roadmap
 
-The `Stack` and `Queue` topics are complete, including comparison demos and interactive consoles. The `List` contract and its two implementations are now covered by the shared behavioral tests; a list demo and console will follow, and then the `Map` topic, using the same structure.
+The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.

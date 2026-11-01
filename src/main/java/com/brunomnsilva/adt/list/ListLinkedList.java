@@ -135,6 +135,11 @@ public class ListLinkedList<E> implements List<E> {
      */
     private void checkElementIndex(int index) {
         if(index < 0 || index >= size) {
+            if(size == 0) {
+                throw new IndexOutOfBoundsException(
+                        "Index " + index + " is out of range: the list is empty.");
+            }
+
             throw new IndexOutOfBoundsException(
                     "Index " + index + " is out of range [0, " + (size - 1) + "].");
         }
