@@ -5,11 +5,12 @@ import java.util.NoSuchElementException;
 
 public class StackArrayList<E> implements Stack<E> {
 
-    private final int INITIAL_CAPACITY = 100;
+    private static final int INITIAL_CAPACITY = 100;
 
     private E[] elements;
     private int size;
 
+    @SuppressWarnings("unchecked")
     public StackArrayList() {
         elements = (E[])new Object[INITIAL_CAPACITY];
         size = 0;
@@ -17,17 +18,11 @@ public class StackArrayList<E> implements Stack<E> {
 
     @Override
     public void push(E element) {
-        if(element == null) throw new IllegalArgumentException("Cannot accept null.");
+        if(element == null) throw new IllegalArgumentException("This stack does not accept null elements.");
 
         ensureCapacity();
 
         elements[size++] = element;
-    }
-
-    private void ensureCapacity() {
-        if(size >= elements.length) {
-            elements = Arrays.copyOf(elements, elements.length * 2);
-        }
     }
 
     @Override
@@ -59,10 +54,32 @@ public class StackArrayList<E> implements Stack<E> {
 
     @Override
     public void clear() {
+        Arrays.fill(elements, 0, size, null);
         size = 0;
         if(elements.length > INITIAL_CAPACITY) {
-            Arrays.fill(elements, null);
             elements = Arrays.copyOf(elements, INITIAL_CAPACITY);
+        }
+    }
+
+    /**
+     * Returns the elements from top to bottom, for example {@code [3, 2, 1]}.
+     * An empty stack is represented as {@code []}.
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder("[");
+        for (int i = size - 1; i >= 0; i--) {
+            result.append(elements[i]);
+            if (i > 0) {
+                result.append(", ");
+            }
+        }
+        return result.append("]").toString();
+    }
+
+    private void ensureCapacity() {
+        if(size >= elements.length) {
+            elements = Arrays.copyOf(elements, elements.length * 2);
         }
     }
 }

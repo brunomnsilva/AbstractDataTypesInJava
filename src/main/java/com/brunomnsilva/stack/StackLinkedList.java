@@ -4,7 +4,7 @@ import java.util.NoSuchElementException;
 
 public class StackLinkedList<E> implements Stack<E> {
 
-    private Node top;
+    private Node<E> top;
     private int size;
 
     public StackLinkedList() {
@@ -14,10 +14,9 @@ public class StackLinkedList<E> implements Stack<E> {
 
     @Override
     public void push(E element) {
-        if(element == null) throw new IllegalArgumentException("Cannot accept null.");
+        if(element == null) throw new IllegalArgumentException("This stack does not accept null elements.");
 
-        Node newTop = new Node(element, top);
-        top = newTop;
+        top = new Node<>(element, top);
         size++;
     }
 
@@ -55,11 +54,29 @@ public class StackLinkedList<E> implements Stack<E> {
         size = 0;
     }
 
-    private class Node {
-        E element;
-        Node next;
+    /**
+     * Returns the elements from top to bottom, for example {@code [3, 2, 1]}.
+     * An empty stack is represented as {@code []}.
+     */
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder("[");
+        Node<E> current = top;
+        while (current != null) {
+            result.append(current.element);
+            if (current.next != null) {
+                result.append(", ");
+            }
+            current = current.next;
+        }
+        return result.append("]").toString();
+    }
 
-        public Node(E element, Node next) {
+    private static class Node<E> {
+        private final E element;
+        private final Node<E> next;
+
+        Node(E element, Node<E> next) {
             this.element = element;
             this.next = next;
         }

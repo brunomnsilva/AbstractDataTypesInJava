@@ -5,6 +5,9 @@ import java.util.NoSuchElementException;
 /**
  * A Last-In-First-Out (LIFO) abstract data type.
  *
+ * <p>Implementations of this contract do not accept {@code null} elements.
+ * Duplicate elements are allowed.</p>
+ *
  * @param <E> the type of elements stored in the stack
  */
 public interface Stack<E> {
@@ -13,7 +16,7 @@ public interface Stack<E> {
      * Inserts an element at the top of the stack.
      *
      * @param element the element to insert
-     * @throws IllegalArgumentException if element is not allowed in this stack, e.g., is null or duplicate.
+     * @throws IllegalArgumentException if {@code element} is {@code null}
      */
     void push(E element);
 
@@ -48,7 +51,8 @@ public interface Stack<E> {
     boolean isEmpty();
 
     /**
-     * Clears the contents of the stack, returning to empty state.
+     * Removes all elements from the stack.
+     * After this call, {@link #isEmpty()} returns {@code true}.
      */
     void clear();
 }
