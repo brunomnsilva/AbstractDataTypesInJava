@@ -52,7 +52,8 @@ src/main/java/com/brunomnsilva/
 │   ├── StackDemo.java          side-by-side comparison
 │   └── StackConsole.java       interactive console
 ├── queue/
-│   └── Queue.java              FIFO ADT contract
+│   ├── Queue.java              FIFO ADT contract
+│   └── QueueArrayList.java     array-based implementation
 ├── list/
 │   └── List.java               placeholder for a future topic
 └── map/
@@ -62,6 +63,10 @@ src/test/java/com/brunomnsilva/stack/
 ├── StackContractTest.java      shared behavioral tests
 ├── StackArrayListTest.java     runs the contract against the array implementation
 └── StackLinkedListTest.java    runs the contract against the linked implementation
+
+src/test/java/com/brunomnsilva/queue/
+├── QueueContractTest.java      shared behavioral tests
+└── QueueArrayListTest.java     runs the contract against the array implementation
 ```
 
 ## The Stack ADT
@@ -118,4 +123,4 @@ The tests use only the public `Stack` contract, so they do not depend on interna
 
 ## Roadmap
 
-The `Queue` contract is now defined; its implementations, tests and demo will follow. The `List` and `Map` packages still contain placeholder interfaces. Future topics will follow the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
+The `Queue` contract and its array-based implementation are now in place, with shared contract tests. A linked implementation, a queue demo, and the `List` and `Map` topics will follow, using the same structure: contract, alternative implementations, shared behavioral tests and a comparison demo.
