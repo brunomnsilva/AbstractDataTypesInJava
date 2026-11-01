@@ -37,18 +37,18 @@ public interface Queue<E> {
     E front();
 
     /**
-     * Checks whether the queue is empty.
-     *
-     * @return true if the queue is empty, false otherwise
-     */
-    boolean isEmpty();
-
-    /**
      * Returns the number of elements in the queue.
      *
      * @return the number of elements
      */
     int size();
+
+    /**
+     * Checks whether the queue is empty.
+     *
+     * @return true if the queue is empty, false otherwise
+     */
+    boolean isEmpty();
 
     /**
      * Removes all elements from the queue.

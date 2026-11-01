@@ -75,7 +75,7 @@ src/main/java/com/brunomnsilva/
 │   │   ├── QueueCircularArray.java circular array implementation
 │   │   └── QueueLinkedList.java    doubly-linked list with sentinels
 │   ├── list/
-│   │   └── List.java               placeholder for a future topic
+│   │   └── List.java               index-based ADT contract
 │   └── map/
 │       └── Map.java                placeholder for a future topic
 └── program/
