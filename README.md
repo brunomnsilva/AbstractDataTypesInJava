@@ -77,6 +77,14 @@ java -cp target/classes com.brunomnsilva.program.list.ListConsole
 
 `ListConsole` lets you choose an implementation and then append, insert, read, replace, remove and clear elements by index. The current list and its size are shown after every operation.
 
+Run the interactive map console:
+
+```bash
+java -cp target/classes com.brunomnsilva.program.map.MapConsole
+```
+
+`MapConsole` currently runs on `MapArrayList` and lets you put, get, remove, check whether a key is present, list the keys and values, and clear the map. The current map and its size are shown after every operation.
+
 ## Project layout
 
 ```text
@@ -105,9 +113,11 @@ src/main/java/com/brunomnsilva/
     ├── queue/
     │   ├── QueueDemo.java          side-by-side comparison
     │   └── QueueConsole.java       interactive console
-    └── list/
-        ├── ListDemo.java           side-by-side comparison
-        └── ListConsole.java        interactive console
+    ├── list/
+    │   ├── ListDemo.java           side-by-side comparison
+    │   └── ListConsole.java        interactive console
+    └── map/
+        └── MapConsole.java         interactive console
 
 src/test/java/com/brunomnsilva/adt/
 ├── stack/
@@ -243,4 +253,4 @@ The contract tests use only the public `Stack`, `Queue` and `List` interfaces, s
 
 ## Roadmap
 
-The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic is under way: the contract, the array implementation and the shared behavioral tests are in place, and hash-table and binary-search-tree implementations will follow.
+The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic is under way: the contract, the array implementation, its console and the shared behavioral tests are in place, and hash-table and binary-search-tree implementations will follow.
