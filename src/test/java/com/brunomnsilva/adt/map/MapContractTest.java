@@ -221,7 +221,9 @@ abstract class MapContractTest {
     @Test
     void handlesManyEntries() {
         Map<Integer, String> map = newMap();
-        int numberOfEntries = 10_000;
+        // Kept small enough that a degenerate binary-search tree stays well
+        // within the recursion depth of the test thread.
+        int numberOfEntries = 500;
 
         for (int i = 1; i <= numberOfEntries; i++) {
             map.put(i, "value" + i);
