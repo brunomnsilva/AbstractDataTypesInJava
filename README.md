@@ -83,7 +83,7 @@ Run the interactive map console:
 java -cp target/classes com.brunomnsilva.program.map.MapConsole
 ```
 
-`MapConsole` currently runs on `MapArrayList` and lets you put, get, remove, check whether a key is present, list the keys and values, and clear the map. The current map and its size are shown after every operation.
+`MapConsole` lets you choose `MapArrayList`, `MapHashTable` or `MapBinarySearchTree`, and then put, get, remove, check whether a key is present, list the keys and values, and clear the map. The current map and its size are shown after every operation.
 
 ## Project layout
 

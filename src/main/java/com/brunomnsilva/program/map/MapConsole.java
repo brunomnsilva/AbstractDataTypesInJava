@@ -2,22 +2,57 @@ package com.brunomnsilva.program.map;
 
 import com.brunomnsilva.adt.map.Map;
 import com.brunomnsilva.adt.map.MapArrayList;
+import com.brunomnsilva.adt.map.MapBinarySearchTree;
+import com.brunomnsilva.adt.map.MapHashTable;
 
 import java.util.Scanner;
 
 /**
  * Interactive console for experimenting with a {@link Map}.
  *
- * <p>The program lets the user put, get, remove and inspect entries of a
- * {@link MapArrayList}. The current map is displayed after every operation
- * using its {@code toString()} representation.</p>
+ * <p>The program lets the user choose an implementation and then put, get,
+ * remove and inspect entries. The current map is displayed after every
+ * operation using its {@code toString()} representation.</p>
  */
 public class MapConsole {
 
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.println("Using MapArrayList.\n");
-            run(scanner, new MapArrayList<>());
+            Map<Integer, String> map = chooseMap(scanner);
+            if (map == null) {
+                return;
+            }
+            run(scanner, map);
+        }
+    }
+
+    private static Map<Integer, String> chooseMap(Scanner scanner) {
+        while (true) {
+            System.out.println("Choose a Map implementation:");
+            System.out.println("  1) MapArrayList");
+            System.out.println("  2) MapHashTable");
+            System.out.println("  3) MapBinarySearchTree");
+            System.out.print("Choice [1]: ");
+            System.out.flush();
+
+            if (!scanner.hasNextLine()) {
+                return null;
+            }
+
+            String choice = scanner.nextLine().trim();
+            if (choice.isEmpty() || choice.equals("1")) {
+                System.out.println("Using MapArrayList.\n");
+                return new MapArrayList<>();
+            }
+            if (choice.equals("2")) {
+                System.out.println("Using MapHashTable.\n");
+                return new MapHashTable<>();
+            }
+            if (choice.equals("3")) {
+                System.out.println("Using MapBinarySearchTree.\n");
+                return new MapBinarySearchTree<>();
+            }
+            System.out.println("Invalid choice. Please enter 1, 2 or 3.\n");
         }
     }
 
