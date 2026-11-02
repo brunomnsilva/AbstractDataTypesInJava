@@ -77,6 +77,15 @@ java -cp target/classes com.brunomnsilva.program.list.ListConsole
 
 `ListConsole` lets you choose an implementation and then append, insert, read, replace, remove and clear elements by index. The current list and its size are shown after every operation.
 
+Run the map demo:
+
+```bash
+java -cp target/classes com.brunomnsilva.program.map.MapDemo
+java -cp target/classes com.brunomnsilva.program.map.MapDemo 20000
+```
+
+`MapDemo` accepts an optional entry count (default: 10,000) and compares `MapArrayList`, `MapHashTable` and `MapBinarySearchTree`. It inserts, reads and removes the same shuffled keys in all three, which keeps the comparison fair and keeps the binary search tree from degenerating into a chain. It also prints the key order each implementation produces for the same insertion sequence.
+
 Run the interactive map console:
 
 ```bash
@@ -119,6 +128,7 @@ src/main/java/com/brunomnsilva/
     │   ├── ListDemo.java           side-by-side comparison
     │   └── ListConsole.java        interactive console
     └── map/
+        ├── MapDemo.java            side-by-side comparison
         └── MapConsole.java         interactive console
 
 src/test/java/com/brunomnsilva/adt/
@@ -234,9 +244,52 @@ Contract details:
 
 Both implementations override `toString()` to display elements from first to last, for example `[1, 2, 3]`; an empty list is shown as `[]`. This is a convenience for visualization and debugging, not part of the `List` contract.
 
+## The Map ADT
+
+`com.brunomnsilva.adt.map.Map<K, V>` models a collection of unique keys mapped to values.
+
+| Operation | Behavior |
+| --- | --- |
+| `put(K key, V value)` | Associates a value with a key, replacing any previous value, and returns the previous value or `null`. |
+| `get(K key)` | Returns the value associated with a key, or `null` when the key is absent. |
+| `remove(K key)` | Removes the mapping and returns the previous value, or `null` when the key is absent. |
+| `containsKey(K key)` | Returns `true` when the key is present. |
+| `size()` | Returns the number of mappings. |
+| `isEmpty()` | Returns `true` when the map contains no mappings. |
+| `clear()` | Removes all mappings, leaving the map empty. |
+| `keys()` | Returns a snapshot list of the keys, in an unspecified order. |
+| `values()` | Returns a snapshot list of the values, aligned index by index with `keys()`. |
+
+Contract details:
+
+- Keys and values are never `null`; `null` is rejected with `IllegalArgumentException`.
+- Because nothing can be stored as `null`, a `null` result from `get`, `remove` or `put` unambiguously means "absent" or "no previous value".
+- `keys()` and `values()` return copies: later changes to the map are not reflected in them.
+- The order of `keys()` and `values()` is unspecified and differs per implementation.
+- Depending on the implementation, keys must provide `equals` and `hashCode`, or a natural ordering.
+
+## Map implementations and complexity
+
+| Operation | `MapArrayList` | `MapHashTable` | `MapBinarySearchTree` |
+| --- | --- | --- | --- |
+| `put`, `get`, `remove`, `containsKey` | O(n) | O(1) average, O(n) worst | O(h), O(n) worst |
+| `keys`, `values` | O(n) | O(n + capacity) | O(n) |
+| `size` | O(1) | O(1) | O(n) |
+| `isEmpty` | O(1) | O(1) | O(1) |
+| `clear` | O(n) | O(capacity) | O(1) |
+| Space | O(n) | O(n + capacity) | O(n) |
+
+`MapArrayList` stores key-value entries in a single resizable array and scans it with `equals`, so every operation is linear in the number of mappings. `keys()` naturally returns the keys in insertion order.
+
+`MapHashTable` distributes entries over an array of buckets using `Math.floorMod(key.hashCode(), buckets.length)`, with separate chaining inside each bucket. The table doubles when the load factor exceeds 0.75, rehashing every entry. Average operations are constant time, but degrade to linear when many keys collide. `keys()` returns bucket order.
+
+`MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. `size()` currently recomputes the count by traversal, which is why it is O(n) here.
+
+All three implementations override `toString()` to display the mappings, for example `{1=one, 2=two}`; an empty map is shown as `{}`. This is a convenience for visualization and debugging, not part of the `Map` contract.
+
 ## Tests
 
-The test suite is organized around the Stack, Queue and List contracts:
+The test suite is organized around the Stack, Queue, List and Map contracts:
 
 - `StackContractTest` contains the Stack behavioral tests and is implementation-independent.
 - `StackArrayListTest` and `StackLinkedListTest` run the same suite against each Stack implementation.
@@ -245,7 +298,10 @@ The test suite is organized around the Stack, Queue and List contracts:
 - `QueueCircularArrayTest` also includes a wrap-around test that forces both `head` and `tail` to cross the array bounds.
 - `ListContractTest` contains the List behavioral tests and is implementation-independent.
 - `ListArrayListTest` and `ListLinkedListTest` run the List suite against each implementation.
-- The randomized tests compare each implementation against a reference model from the JDK, using a fixed seed for reproducibility: `java.util.ArrayDeque` for Stack and Queue, and `java.util.ArrayList` for List.
+- `MapContractTest` contains the Map behavioral tests and is implementation-independent.
+- `MapArrayListTest`, `MapHashTableTest` and `MapBinarySearchTreeTest` run the Map suite against each implementation.
+- `MapHashTableTest` adds collision, chain-removal and `Integer.MIN_VALUE` hash tests, and `MapBinarySearchTreeTest` adds the ascending-key test.
+- The randomized tests compare each implementation against a reference model from the JDK, using a fixed seed for reproducibility: `java.util.ArrayDeque` for Stack and Queue, `java.util.ArrayList` for List, and `java.util.HashMap` for Map.
 
 Run all tests with:
 
@@ -253,8 +309,8 @@ Run all tests with:
 ./mvnw test
 ```
 
-The contract tests use only the public `Stack`, `Queue` and `List` interfaces, so they do not depend on internal arrays, nodes or capacity.
+The contract tests use only the public `Stack`, `Queue`, `List` and `Map` interfaces, so they do not depend on internal arrays, nodes or capacity.
 
 ## Roadmap
 
-The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic is nearly complete: the contract, the three implementations, the console and the shared behavioral tests are in place. A comparison demo is the next step.
+The `Stack`, `Queue`, `List` and `Map` topics are complete, each with a contract, alternative implementations, shared behavioral tests, a comparison demo and an interactive console. The `Set` topic would be the natural next step, using the same structure.
