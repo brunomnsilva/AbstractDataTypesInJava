@@ -141,16 +141,15 @@ src/test/java/com/brunomnsilva/adt/
 │   ├── QueueArrayListTest.java     runs the contract against the head-insertion array
 │   ├── QueueCircularArrayTest.java runs the contract against the circular array
 │   └── QueueLinkedListTest.java    runs the contract against the linked list
-└── list/
-    ├── ListContractTest.java       shared behavioral tests
-    ├── ListArrayListTest.java      runs the contract against the array implementation
-    └── ListLinkedListTest.java     runs the contract against the linked implementation
-
-src/test/java/com/brunomnsilva/adt/map/
-├── MapContractTest.java          shared behavioral tests
-├── MapArrayListTest.java         runs the contract against the array implementation
-├── MapHashTableTest.java         runs the contract against the hash table
-└── MapBinarySearchTreeTest.java  runs the contract against the binary search tree
+├── list/
+│   ├── ListContractTest.java       shared behavioral tests
+│   ├── ListArrayListTest.java      runs the contract against the array implementation
+│   └── ListLinkedListTest.java     runs the contract against the linked implementation
+└── map/
+    ├── MapContractTest.java            shared behavioral tests
+    ├── MapArrayListTest.java           runs the contract against the array implementation
+    ├── MapHashTableTest.java           runs the contract against the hash table
+    └── MapBinarySearchTreeTest.java  runs the contract against the binary search tree
 ```
 
 ## The Stack ADT
