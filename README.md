@@ -105,7 +105,8 @@ src/main/java/com/brunomnsilva/
 │   │   └── ListLinkedList.java     doubly-linked list with sentinels
 │   └── map/
 │       ├── Map.java                key-value ADT contract
-│       └── MapArrayList.java       array-based implementation
+│       ├── MapArrayList.java       array-based implementation
+│       └── MapHashTable.java       hash table with separate chaining
 └── program/
     ├── stack/
     │   ├── StackDemo.java          side-by-side comparison
@@ -136,7 +137,8 @@ src/test/java/com/brunomnsilva/adt/
 
 src/test/java/com/brunomnsilva/adt/map/
 ├── MapContractTest.java          shared behavioral tests
-└── MapArrayListTest.java         runs the contract against the array implementation
+├── MapArrayListTest.java         runs the contract against the array implementation
+└── MapHashTableTest.java         runs the contract against the hash table
 ```
 
 ## The Stack ADT
@@ -253,4 +255,4 @@ The contract tests use only the public `Stack`, `Queue` and `List` interfaces, s
 
 ## Roadmap
 
-The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic is under way: the contract, the array implementation, its console and the shared behavioral tests are in place, and hash-table and binary-search-tree implementations will follow.
+The `Stack`, `Queue` and `List` topics are complete, including comparison demos and interactive consoles. The `Map` topic is under way: the contract, the array and hash-table implementations, the console and the shared behavioral tests are in place, and a binary-search-tree implementation will follow.
