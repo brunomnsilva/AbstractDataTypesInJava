@@ -273,7 +273,7 @@ Contract details:
 | --- | --- | --- | --- |
 | `put`, `get`, `remove`, `containsKey` | O(n) | O(1) average, O(n) worst | O(h), O(n) worst |
 | `keys`, `values` | O(n) | O(n + capacity) | O(n) |
-| `size` | O(1) | O(1) | O(n) |
+| `size` | O(1) | O(1) | O(1) |
 | `isEmpty` | O(1) | O(1) | O(1) |
 | `clear` | O(n) | O(capacity) | O(1) |
 | Space | O(n) | O(n + capacity) | O(n) |
@@ -282,7 +282,7 @@ Contract details:
 
 `MapHashTable` distributes entries over an array of buckets using `Math.floorMod(key.hashCode(), buckets.length)`, with separate chaining inside each bucket. The table doubles when the load factor exceeds 0.75, rehashing every entry. Average operations are constant time, but degrade to linear when many keys collide. `keys()` returns bucket order.
 
-`MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. `size()` currently recomputes the count by traversal, which is why it is O(n) here.
+`MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. Removal copies the in-order successor into a node with two children and then deletes the successor from the right subtree. A `size` field is updated by `put`, `remove` and `clear`, so `size()` is O(1).
 
 All three implementations override `toString()` to display the mappings, for example `{1=one, 2=two}`; an empty map is shown as `{}`. This is a convenience for visualization and debugging, not part of the `Map` contract.
 

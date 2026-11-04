@@ -20,21 +20,27 @@ import com.brunomnsilva.adt.list.ListArrayList;
 public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements Map<K, V> {
 
     private BSTNode<K, V> root;
+    private int size;
 
     public MapBinarySearchTree() {
         root = null;
+        size = 0;
     }
 
     @Override
     public V put(K key, V value) {
         if(key == null || value == null) throw new IllegalArgumentException("This implementation does not support null keys/values.");
 
-        if(isEmpty()) {
-            this.root = new BSTNode<>(key, value, null, null, null);
+        if(this.root == null) {
+            this.root = new BSTNode<>(key, value);
+            size++;
             return null;
         }
 
-        return insertBST(key, value, this.root);
+        V previous = insertBST(key, value, this.root);
+        if(previous == null) size++; //values are never null, so this was a new key
+
+        return previous;
     }
 
     @Override
@@ -54,47 +60,12 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
 
         if(nodeForKey == null) return null; //mapping does not exist
 
-        //Remove the node based on the three possible scenarios
-        BSTNode<K, V> parent = nodeForKey.parent;
+        //The search above locates the value; the recursive delete below only
+        //restructures the tree. This split is what allows a single size--
+        //regardless of how many nodes the recursive delete has to touch.
         V removedValue = nodeForKey.value;
-
-        //case 1: external node (no subtrees), just remove the node from the tree
-        if( nodeForKey.left == null && nodeForKey.right == null ) {
-            if(nodeForKey == this.root) {
-                this.root = null;
-            } else if( parent.left == nodeForKey ) {
-                parent.left = null;
-            } else { //parent.right == nodeForKey
-                parent.right = null;
-            }
-        }
-        //case 3: has both subtree; two possible methods
-        //1 - replace node contents with rightmost contents of the left subtree (maximum key)
-        //2 - replace node contents with leftmost contents of the right subtree (minimum key)
-        //Following code uses method #2
-        else if( nodeForKey.left != null && nodeForKey.right != null ) {
-            BSTNode<K, V> minimumRight = getLeftmostNode(nodeForKey.right);
-            //the following order is critical; remove before replacing
-            remove(minimumRight.key);
-            nodeForKey.key = minimumRight.key;
-            nodeForKey.value = minimumRight.value;
-        }
-        //case 2: only has one subtree; replace node with subtree
-        else {
-            //which exists? left or right subtree?
-            BSTNode<K, V> subTree = (nodeForKey.left != null) ? nodeForKey.left : nodeForKey.right;
-
-            if(nodeForKey == this.root) { //it may be the root node
-                this.root = subTree;
-            } else {
-                if( parent.left == nodeForKey ) {
-                    parent.left = subTree;
-                } else {
-                    parent.right = subTree;
-                }
-            }
-            subTree.parent = parent; //keep the parent link valid after the splice
-        }
+        this.root = removeBST(key, this.root);
+        size--;
 
         return removedValue; //return previously associated value with removed key
     }
@@ -108,17 +79,18 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
 
     @Override
     public int size() {
-        return size(root);
+        return size;
     }
 
     @Override
     public boolean isEmpty() {
-        return root == null;
+        return size == 0;
     }
 
     @Override
     public void clear() {
         root = null;
+        size = 0;
     }
 
     @Override
@@ -145,11 +117,11 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
         List<V> values = values();
 
         StringBuilder result = new StringBuilder("{");
-        int size = keys.size();
+        int count = keys.size();
 
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < count; i++) {
             result.append(keys.get(i)).append("=").append(values.get(i));
-            if (i < size - 1) {
+            if (i < count - 1) {
                 result.append(", ");
             }
         }
@@ -175,7 +147,7 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
         if( comparison < 0 ) { //insert into left subtree
 
             if( treeRoot.left == null) {
-                treeRoot.left = new BSTNode<>(key, value, treeRoot, null, null);
+                treeRoot.left = new BSTNode<>(key, value);
                 return null; //no mapping previously existed
             }
 
@@ -184,7 +156,7 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
         } else if( comparison > 0){ //insert into right subtree
 
             if( treeRoot.right == null) {
-                treeRoot.right = new BSTNode<>(key, value, treeRoot, null, null);
+                treeRoot.right = new BSTNode<>(key, value);
                 return null; //no mapping previously existed
             }
 
@@ -195,6 +167,55 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
             treeRoot.value = value;
             return oldValue;
         }
+    }
+
+    /**
+     * Removes the mapping for {@code key} from the given subtree and returns
+     * the root of the subtree that should take its place.
+     *
+     * <p>The mental model is: <b>every call returns the subtree that belongs
+     * in the position where the call was made</b>. The caller stores that
+     * result back into its own {@code left} or {@code right} field. Most calls
+     * return the very same node they received, because the key lies elsewhere;
+     * only the call that finds the key changes the shape of its subtree.</p>
+     *
+     * <p>When the key is found, the three removal cases collapse into two
+     * checks. If either child is missing, the other child (possibly
+     * {@code null}) takes the node's place, which covers both the leaf and the
+     * one-child cases. Otherwise, the node keeps its position: the in-order
+     * successor (the leftmost node of the right subtree) is copied into it,
+     * and then that successor is removed from the right subtree. Because the
+     * successor is leftmost, it has no left child, so its own removal ends at
+     * the first check.</p>
+     */
+    private BSTNode<K, V> removeBST(K key, BSTNode<K, V> treeRoot) {
+        if(treeRoot == null) return null;
+
+        int comparison = key.compareTo(treeRoot.key);
+
+        if(comparison < 0) { //key is in the left subtree
+            treeRoot.left = removeBST(key, treeRoot.left);
+            return treeRoot;
+        }
+
+        if(comparison > 0) { //key is in the right subtree
+            treeRoot.right = removeBST(key, treeRoot.right);
+            return treeRoot;
+        }
+
+        //The node was found. A missing child means the other child (possibly
+        //null) takes its place, which covers both the leaf and one-child cases.
+        if(treeRoot.left == null) return treeRoot.right;
+        if(treeRoot.right == null) return treeRoot.left;
+
+        //Two children: copy the in-order successor, then remove it from the
+        //right subtree, where it is leftmost and therefore has no left child.
+        BSTNode<K, V> successor = getLeftmostNode(treeRoot.right);
+        treeRoot.key = successor.key;
+        treeRoot.value = successor.value;
+        treeRoot.right = removeBST(successor.key, treeRoot.right);
+
+        return treeRoot;
     }
 
     private BSTNode<K, V> getLeftmostNode(BSTNode<K, V> treeRoot) {
@@ -221,26 +242,16 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
         appendValues(treeRoot.right, values);
     }
 
-    private int size(BSTNode<K, V> treeRoot) {
-        if(treeRoot == null) return 0;
-
-        return 1 + size(treeRoot.left) + size(treeRoot.right);
-    }
-
     private static class BSTNode<K, V> {
         private K key;
         private V value;
 
-        private BSTNode<K, V> parent;
         private BSTNode<K, V> left;
         private BSTNode<K, V> right;
 
-        public BSTNode(K key, V value, BSTNode<K, V> parent, BSTNode<K, V> left, BSTNode<K, V> right) {
+        private BSTNode(K key, V value) {
             this.key = key;
             this.value = value;
-            this.parent = parent;
-            this.left = left;
-            this.right = right;
         }
     }
 }
