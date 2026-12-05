@@ -7,12 +7,19 @@ import com.brunomnsilva.adt.list.ListArrayList;
  * Binary-search-tree {@link Map} implementation.
  *
  * <p>Keys are compared with their natural ordering, so keys must be
- * {@link Comparable}. Lookups follow the tree from the root, comparing the
- * search key with each node key: O(h), where {@code h} is the tree height,
- * which degrades to O(n) when the tree is degenerate.</p>
+ * {@link Comparable}. {@code put}, {@code get}, {@code remove} and
+ * {@code containsKey} follow the tree from the root, comparing the search key
+ * with each node key: O(h), where {@code h} is the tree height, which degrades
+ * to O(n) when the tree is degenerate.</p>
  *
  * <p>An in-order traversal yields the keys in ascending order, which is
- * stronger than the order required by the {@link Map} contract.</p>
+ * stronger than the order required by the {@link Map} contract. Removal copies
+ * the in-order successor into a node with two children and then deletes the
+ * successor from the right subtree. A {@code size} field is updated by
+ * {@code put}, {@code remove} and {@code clear}, so {@code size()} is O(1).</p>
+ *
+ * <p>{@code clear()} simply drops the root reference. Space usage is O(n),
+ * with one node per mapping.</p>
  *
  * @param <K> the type of keys, which must be comparable
  * @param <V> the type of values
@@ -108,8 +115,9 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
     }
 
     /**
-     * Returns the mappings in ascending key order, for example
-     * {@code {1=one, 2=two}}. An empty map is represented as {@code {}}.
+     * Returns the canonical representation described by {@link Map}: mappings
+     * in ascending key order, for example {@code {1=one, 2=two}}; an empty map
+     * is represented as {@code {}}.
      */
     @Override
     public String toString() {

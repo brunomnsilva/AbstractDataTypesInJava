@@ -9,8 +9,19 @@ import java.util.Arrays;
  * Array-based {@link Map} implementation.
  *
  * <p>Entries are stored in a single array. Looking up a key scans the used
- * range and compares keys with {@link Object#equals}, so every operation is
- * linear in the number of mappings.</p>
+ * range and compares keys with {@link Object#equals}, so {@code put},
+ * {@code get}, {@code remove} and {@code containsKey} are O(n). {@code keys()}
+ * and {@code values()} return the entries in insertion order.</p>
+ *
+ * <p>The array starts with capacity 100 and doubles when full. After a
+ * removal, if the array is at most 25% occupied, its capacity is halved, but
+ * never below the initial capacity. {@code clear()} nulls the used slots so
+ * that removed entries can be garbage-collected, then shrinks the array back
+ * to the initial capacity. Space usage is O(n); the array may retain unused
+ * slots.</p>
+ *
+ * @param <K> the type of keys
+ * @param <V> the type of values
  */
 public class MapArrayList<K, V> implements Map<K, V> {
 
@@ -115,8 +126,9 @@ public class MapArrayList<K, V> implements Map<K, V> {
     }
 
     /**
-     * Returns the mappings in insertion order, for example
-     * {@code {1=one, 2=two}}. An empty map is represented as {@code {}}.
+     * Returns the canonical representation described by {@link Map}: mappings
+     * in insertion order, for example {@code {1=one, 2=two}}; an empty map is
+     * represented as {@code {}}.
      */
     @Override
     public String toString() {

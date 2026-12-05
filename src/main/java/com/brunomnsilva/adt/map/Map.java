@@ -10,9 +10,19 @@ import com.brunomnsilva.adt.list.List;
  * {@code null}, a {@code null} result unambiguously means "absent".</p>
  *
  * <p>Implementations of this contract do not accept {@code null} keys or
- * {@code null} values. Depending on the underlying data structure, keys may
- * also need to provide {@link Object#equals} and {@link Object#hashCode}, or
- * a natural ordering.</p>
+ * {@code null} values. The contract does not expose capacity or internal
+ * storage. Depending on the underlying data structure, keys may also need to
+ * provide {@link Object#equals} and {@link Object#hashCode}, or a natural
+ * ordering.</p>
+ *
+ * <p><b>String representation:</b> by convention, implementations display the
+ * mappings as {@code {key=value, key=value}}, for example
+ * {@code {1=one, 2=two}}. Each entry renders the key, then {@code =}, then the
+ * value; entries are separated by {@code ", "}, and an empty map is
+ * represented as {@code {}}. The entry order follows the implementation's
+ * {@link #keys()} order and is not part of the contract. This representation
+ * is intended for visualization and debugging, not for serialization or
+ * parsing, and it is not part of the behavioral contract.</p>
  *
  * @param <K> the type of keys
  * @param <V> the type of values

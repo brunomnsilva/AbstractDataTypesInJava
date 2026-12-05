@@ -10,13 +10,21 @@ import java.util.Arrays;
  *
  * <p>Keys are distributed over an array of buckets using
  * {@code Math.floorMod(key.hashCode(), buckets.length)}; each bucket holds a
- * singly-linked chain of entries that hash to the same index. Average
- * {@code put}, {@code get} and {@code remove} are constant time, but degrade
- * to linear time when many keys collide.</p>
+ * singly-linked chain of entries that hash to the same index. The table starts
+ * with 16 buckets and doubles when the load factor exceeds 0.75, rehashing
+ * every entry. Average {@code put}, {@code get}, {@code remove} and
+ * {@code containsKey} are O(1), but degrade to O(n) when many keys collide.
+ * {@code keys()} and {@code values()} return the entries in bucket order.</p>
  *
  * <p>Because lookups rely on hashing, keys must implement both
  * {@link Object#equals} and {@link Object#hashCode}, consistently with each
  * other.</p>
+ *
+ * <p>{@code clear()} resets the table to the initial 16 buckets. Space usage
+ * is O(n + capacity).</p>
+ *
+ * @param <K> the type of keys
+ * @param <V> the type of values
  */
 public class MapHashTable<K, V> implements Map<K, V> {
 
@@ -145,8 +153,9 @@ public class MapHashTable<K, V> implements Map<K, V> {
     }
 
     /**
-     * Returns the mappings in bucket order, for example {@code {1=one, 2=two}}.
-     * An empty map is represented as {@code {}}.
+     * Returns the canonical representation described by {@link Map}: mappings
+     * in bucket order, for example {@code {1=one, 2=two}}; an empty map is
+     * represented as {@code {}}.
      */
     @Override
     public String toString() {
