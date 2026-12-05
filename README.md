@@ -189,6 +189,26 @@ Contract details:
 
 Both implementations override `toString()` to display elements from top to bottom, for example `[3, 2, 1]`; an empty stack is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Stack` contract.
 
+## The Queue ADT
+
+`com.brunomnsilva.adt.queue.Queue<E>` models a First-In-First-Out (FIFO) collection.
+
+| Operation | Behavior |
+| --- | --- |
+| `enqueue(E element)` | Inserts an element at the rear of the queue. |
+| `dequeue()` | Removes and returns the front element. |
+| `front()` | Returns the front element without removing it. |
+| `size()` | Returns the number of elements. |
+| `isEmpty()` | Returns `true` when the queue contains no elements. |
+| `clear()` | Removes all elements, leaving the queue empty. |
+
+Contract details:
+
+- Duplicate elements are allowed.
+- `null` elements are rejected with `IllegalArgumentException`.
+- `dequeue()` and `front()` throw `NoSuchElementException` when the queue is empty.
+- The contract does not expose capacity or internal storage.
+
 ## Queue implementations and complexity
 
 | Operation | `QueueArrayList` | `QueueCircularArray` | `QueueLinkedList` |
