@@ -3,6 +3,20 @@ package com.brunomnsilva.adt.stack;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 
+/**
+ * Array-based {@link Stack} implementation.
+ *
+ * <p>Elements are stored in a resizable array whose initial capacity is 100.
+ * The array doubles when full and, after a pop, halves when at most 25%
+ * occupied, but never below the initial capacity. This keeps pushes and pops
+ * amortized constant time.</p>
+ *
+ * <p>{@code clear()} nulls the used slots so that removed elements can be
+ * garbage-collected, then shrinks the array back to the initial capacity.
+ * Space usage is O(n); the array may retain unused slots.</p>
+ *
+ * @param <E> the type of elements stored in the stack
+ */
 public class StackArrayList<E> implements Stack<E> {
 
     private static final int INITIAL_CAPACITY = 100;
@@ -63,8 +77,9 @@ public class StackArrayList<E> implements Stack<E> {
     }
 
     /**
-     * Returns the elements from top to bottom, for example {@code [3, 2, 1]}.
-     * An empty stack is represented as {@code []}.
+     * Returns the canonical representation described by {@link Stack}: elements
+     * from top to bottom, for example {@code [3, 2, 1]}; an empty stack is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {

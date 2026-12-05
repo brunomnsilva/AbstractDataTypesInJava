@@ -2,6 +2,19 @@ package com.brunomnsilva.adt.stack;
 
 import java.util.NoSuchElementException;
 
+/**
+ * Linked-list {@link Stack} implementation.
+ *
+ * <p>Each element is stored in a node that references the element below it.
+ * Pushing and popping only update the {@code top} reference, so both are
+ * constant time and no resizing is required. Space usage is O(n), with one
+ * node per element.</p>
+ *
+ * <p>{@code clear()} simply drops the {@code top} reference, letting the
+ * garbage collector reclaim the chain.</p>
+ *
+ * @param <E> the type of elements stored in the stack
+ */
 public class StackLinkedList<E> implements Stack<E> {
 
     private Node<E> top;
@@ -55,8 +68,9 @@ public class StackLinkedList<E> implements Stack<E> {
     }
 
     /**
-     * Returns the elements from top to bottom, for example {@code [3, 2, 1]}.
-     * An empty stack is represented as {@code []}.
+     * Returns the canonical representation described by {@link Stack}: elements
+     * from top to bottom, for example {@code [3, 2, 1]}; an empty stack is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {

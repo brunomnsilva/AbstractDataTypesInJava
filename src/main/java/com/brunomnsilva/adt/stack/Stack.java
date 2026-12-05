@@ -6,7 +6,16 @@ import java.util.NoSuchElementException;
  * A Last-In-First-Out (LIFO) abstract data type.
  *
  * <p>Implementations of this contract do not accept {@code null} elements.
- * Duplicate elements are allowed.</p>
+ * Duplicate elements are allowed. The contract does not expose capacity or
+ * internal storage.</p>
+ *
+ * <p><b>String representation:</b> by convention, implementations display the
+ * stack from top to bottom, for example {@code [3, 2, 1]}. The leftmost
+ * element is the top of the stack, which is the next element returned by
+ * {@link #pop()}, and the rightmost element is the bottom. Elements are
+ * separated by {@code ", "}; an empty stack is represented as {@code []}.
+ * This representation is intended for visualization and debugging, not for
+ * serialization or parsing, and it is not part of the behavioral contract.</p>
  *
  * @param <E> the type of elements stored in the stack
  */
