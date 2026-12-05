@@ -6,6 +6,22 @@ An ADT describes *what* a collection does, independently of *how* it is implemen
 
 ADT contracts and implementations live under `com.brunomnsilva.adt.*`; runnable programs live under `com.brunomnsilva.program.*`.
 
+## Table of contents
+
+- [Requirements](#requirements)
+- [Build, test and run](#build-test-and-run)
+- [Project layout](#project-layout)
+- [The Stack ADT](#the-stack-adt)
+- [Stack implementations and complexity](#stack-implementations-and-complexity)
+- [The Queue ADT](#the-queue-adt)
+- [Queue implementations and complexity](#queue-implementations-and-complexity)
+- [The List ADT](#the-list-adt)
+- [List implementations and complexity](#list-implementations-and-complexity)
+- [The Map ADT](#the-map-adt)
+- [Map implementations and complexity](#map-implementations-and-complexity)
+- [Tests](#tests)
+- [Roadmap](#roadmap)
+
 ## Requirements
 
 - JDK 21
