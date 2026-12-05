@@ -1,11 +1,20 @@
 package com.brunomnsilva.adt.list;
 
 /**
- * Doubly-linked {@link List} implementation with header and trailer sentinels.
+ * Doubly-linked {@link List} implementation with header and trailer
+ * sentinels.
  *
  * <p>The sentinels remove the need for special cases when inserting into an
- * empty list, appending at the end or removing the last element. Indexed
- * access walks the nodes from the header, so it is linear in the index.</p>
+ * empty list, appending at the end or removing the last element. Appending
+ * inserts before the trailer in constant time, while any other index requires
+ * walking from the header, making indexed access O(n). Once a node has been
+ * located, inserting or removing it is O(1).</p>
+ *
+ * <p>{@code clear()} reconnects the header to the trailer, letting the
+ * garbage collector reclaim the chain. Space usage is O(n), with one node per
+ * element.</p>
+ *
+ * @param <E> the type of elements stored in the list
  */
 public class ListLinkedList<E> implements List<E> {
 
@@ -90,8 +99,9 @@ public class ListLinkedList<E> implements List<E> {
     }
 
     /**
-     * Returns the elements from the first to the last position, for example
-     * {@code [1, 2, 3]}. An empty list is represented as {@code []}.
+     * Returns the canonical representation described by {@link List}: elements
+     * from first to last, for example {@code [1, 2, 3]}; an empty list is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {

@@ -7,7 +7,21 @@ package com.brunomnsilva.adt.list;
  * the last element has index {@code size() - 1}. Duplicate elements are
  * allowed.</p>
  *
- * <p>Implementations of this contract do not accept {@code null} elements.</p>
+ * <p>Implementations of this contract do not accept {@code null} elements.
+ * The contract does not expose capacity or internal storage.</p>
+ *
+ * <p>The contract is deliberately index-based: searching for an element is
+ * client logic built on {@link #get(int)} and {@link #size()}. Operations
+ * such as {@code indexOf}, {@code contains} and {@code remove(Object)} are
+ * not part of the contract.</p>
+ *
+ * <p><b>String representation:</b> by convention, implementations display the
+ * list from first to last, for example {@code [1, 2, 3]}. The leftmost element
+ * is at index 0 and the rightmost element is at index {@code size() - 1}.
+ * Elements are separated by {@code ", "}; an empty list is represented as
+ * {@code []}. This representation is intended for visualization and debugging,
+ * not for serialization or parsing, and it is not part of the behavioral
+ * contract.</p>
  *
  * @param <E> the type of elements stored in the list
  */

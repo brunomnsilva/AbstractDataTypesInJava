@@ -5,9 +5,18 @@ import java.util.Arrays;
 /**
  * Array-based {@link List} implementation.
  *
- * <p>Elements are stored in contiguous positions, so indexed access is
- * constant time. Inserting or removing at an arbitrary index shifts part of
- * the array.</p>
+ * <p>Elements are stored in contiguous positions, so indexed access is O(1).
+ * Appending is O(1) amortized, but inserting or removing at an arbitrary
+ * index shifts part of the array and is therefore O(n).</p>
+ *
+ * <p>The array starts with capacity 100 and doubles when full. After a
+ * removal, if the array is at most 25% occupied, its capacity is halved, but
+ * never below the initial capacity. {@code clear()} nulls the used slots so
+ * that removed elements can be garbage-collected, then shrinks the array back
+ * to the initial capacity. Space usage is O(n); the array may retain unused
+ * slots.</p>
+ *
+ * @param <E> the type of elements stored in the list
  */
 public class ListArrayList<E> implements List<E> {
 
@@ -94,8 +103,9 @@ public class ListArrayList<E> implements List<E> {
     }
 
     /**
-     * Returns the elements from the first to the last position, for example
-     * {@code [1, 2, 3]}. An empty list is represented as {@code []}.
+     * Returns the canonical representation described by {@link List}: elements
+     * from first to last, for example {@code [1, 2, 3]}; an empty list is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {
