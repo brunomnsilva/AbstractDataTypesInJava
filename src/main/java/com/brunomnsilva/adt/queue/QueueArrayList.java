@@ -8,7 +8,17 @@ import java.util.NoSuchElementException;
  *
  * <p>Elements are enqueued at the head of the array and dequeued from its
  * tail. Enqueueing therefore shifts all existing elements one position to
- * the right.</p>
+ * the right, making it O(n); dequeueing is O(1) amortized and inspecting the
+ * front is O(1).</p>
+ *
+ * <p>The array starts with capacity 100 and doubles when full. After a
+ * dequeue, if the array is at most 25% occupied, its capacity is halved, but
+ * never below the initial capacity. {@code clear()} nulls the used slots so
+ * that removed elements can be garbage-collected, then shrinks the array back
+ * to the initial capacity. Space usage is O(n); the array may retain unused
+ * slots.</p>
+ *
+ * @param <E> the type of elements stored in the queue
  */
 public class QueueArrayList<E> implements Queue<E> {
 
@@ -75,8 +85,9 @@ public class QueueArrayList<E> implements Queue<E> {
     }
 
     /**
-     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
-     * An empty queue is represented as {@code []}.
+     * Returns the canonical representation described by {@link Queue}: elements
+     * from front to rear, for example {@code [1, 2, 3]}; an empty queue is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {

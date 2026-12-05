@@ -8,7 +8,16 @@ import java.util.NoSuchElementException;
  *
  * <p>The array is used as a ring: {@code head} identifies the front element
  * and {@code tail} identifies the next free position. Both indices wrap
- * around, so enqueueing and dequeueing are O(1) operations.</p>
+ * around, so enqueueing and dequeueing are O(1) amortized. When the array is
+ * resized, the elements are compacted into FIFO order starting at index 0.</p>
+ *
+ * <p>The array starts with capacity 100 and doubles when full. After a
+ * dequeue, if the array is at most 25% occupied, its capacity is halved, but
+ * never below the initial capacity. {@code clear()} resets the ring and
+ * shrinks the array back to the initial capacity. Space usage is O(n); the
+ * array may retain unused slots.</p>
+ *
+ * @param <E> the type of elements stored in the queue
  */
 public class QueueCircularArray<E> implements Queue<E> {
 
@@ -79,8 +88,9 @@ public class QueueCircularArray<E> implements Queue<E> {
     }
 
     /**
-     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
-     * An empty queue is represented as {@code []}.
+     * Returns the canonical representation described by {@link Queue}: elements
+     * from front to rear, for example {@code [1, 2, 3]}; an empty queue is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {

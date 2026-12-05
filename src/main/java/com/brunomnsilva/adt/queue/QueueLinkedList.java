@@ -3,10 +3,19 @@ package com.brunomnsilva.adt.queue;
 import java.util.NoSuchElementException;
 
 /**
- * Doubly-linked {@link Queue} implementation with header and trailer sentinels.
+ * Doubly-linked {@link Queue} implementation with header and trailer
+ * sentinels.
  *
- * <p>The sentinels remove the need for special cases when enqueueing into an
- * empty queue or dequeueing the last element.</p>
+ * <p>Elements are enqueued before the trailer and dequeued after the header.
+ * The sentinels remove the need for special cases when enqueueing into an
+ * empty queue or dequeueing the last element. Enqueueing and dequeueing only
+ * update links, so both are O(1) and no resizing is required.</p>
+ *
+ * <p>{@code clear()} reconnects the header to the trailer, letting the
+ * garbage collector reclaim the chain. Space usage is O(n), with one node per
+ * element.</p>
+ *
+ * @param <E> the type of elements stored in the queue
  */
 public class QueueLinkedList<E> implements Queue<E> {
 
@@ -69,8 +78,9 @@ public class QueueLinkedList<E> implements Queue<E> {
     }
 
     /**
-     * Returns the elements from front to rear, for example {@code [1, 2, 3]}.
-     * An empty queue is represented as {@code []}.
+     * Returns the canonical representation described by {@link Queue}: elements
+     * from front to rear, for example {@code [1, 2, 3]}; an empty queue is
+     * represented as {@code []}.
      */
     @Override
     public String toString() {
