@@ -9,13 +9,13 @@ import java.util.NoSuchElementException;
  * Duplicate elements are allowed. The contract does not expose capacity or
  * internal storage.</p>
  *
- * <p><b>String representation:</b> by convention, implementations display the
- * stack from top to bottom, for example {@code [3, 2, 1]}. The leftmost
- * element is the top of the stack, which is the next element returned by
- * {@link #pop()}, and the rightmost element is the bottom. Elements are
- * separated by {@code ", "}; an empty stack is represented as {@code []}.
- * This representation is intended for visualization and debugging, not for
- * serialization or parsing, and it is not part of the behavioral contract.</p>
+ * <p><b>String representation:</b> implementations must display the stack
+ * from top to bottom, for example {@code [3, 2, 1]}. The leftmost element is
+ * the top of the stack, which is the next element returned by {@link #pop()},
+ * and the rightmost element is the bottom. Elements are separated by
+ * {@code ", "}; an empty stack is represented as {@code []}. This canonical
+ * representation is part of the contract; it is intended for visualization and
+ * debugging, not for serialization or parsing.</p>
  *
  * @param <E> the type of elements stored in the stack
  */

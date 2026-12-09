@@ -315,4 +315,22 @@ abstract class ListContractTest {
             assertEquals(model.get(i).intValue(), list.get(i).intValue());
         }
     }
+
+    @Test
+    void toStringUsesCanonicalRepresentation() {
+        List<Integer> list = newList();
+
+        assertEquals("[]", list.toString());
+
+        list.add(1);
+        list.add(2);
+        list.add(3);
+        assertEquals("[1, 2, 3]", list.toString());
+
+        list.remove(1);
+        assertEquals("[1, 3]", list.toString());
+
+        list.clear();
+        assertEquals("[]", list.toString());
+    }
 }

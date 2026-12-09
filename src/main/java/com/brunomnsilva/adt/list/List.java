@@ -15,13 +15,13 @@ package com.brunomnsilva.adt.list;
  * such as {@code indexOf}, {@code contains} and {@code remove(Object)} are
  * not part of the contract.</p>
  *
- * <p><b>String representation:</b> by convention, implementations display the
- * list from first to last, for example {@code [1, 2, 3]}. The leftmost element
- * is at index 0 and the rightmost element is at index {@code size() - 1}.
+ * <p><b>String representation:</b> implementations must display the list
+ * from first to last, for example {@code [1, 2, 3]}. The leftmost element is
+ * at index 0 and the rightmost element is at index {@code size() - 1}.
  * Elements are separated by {@code ", "}; an empty list is represented as
- * {@code []}. This representation is intended for visualization and debugging,
- * not for serialization or parsing, and it is not part of the behavioral
- * contract.</p>
+ * {@code []}. This canonical representation is part of the contract; it is
+ * intended for visualization and debugging, not for serialization or
+ * parsing.</p>
  *
  * @param <E> the type of elements stored in the list
  */

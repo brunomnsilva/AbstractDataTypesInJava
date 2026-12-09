@@ -181,4 +181,22 @@ abstract class QueueContractTest {
         }
         assertTrue(queue.isEmpty());
     }
+
+    @Test
+    void toStringUsesCanonicalRepresentation() {
+        Queue<Integer> queue = newQueue();
+
+        assertEquals("[]", queue.toString());
+
+        queue.enqueue(1);
+        queue.enqueue(2);
+        queue.enqueue(3);
+        assertEquals("[1, 2, 3]", queue.toString());
+
+        queue.dequeue();
+        assertEquals("[2, 3]", queue.toString());
+
+        queue.clear();
+        assertEquals("[]", queue.toString());
+    }
 }

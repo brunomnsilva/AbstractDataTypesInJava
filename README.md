@@ -203,7 +203,7 @@ Contract details:
 
 `StackLinkedList` stores one node per element, with each node referencing the element below it. Pushing and popping only update the head reference, so no resizing is required. `clear()` simply drops the head reference and lets the garbage collector reclaim the chain.
 
-Both implementations override `toString()` to display elements from top to bottom, for example `[3, 2, 1]`; an empty stack is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Stack` contract.
+Both implementations override `toString()` to display elements from top to bottom, for example `[3, 2, 1]`; an empty stack is shown as `[]`. This canonical representation is part of the `Stack` contract and is covered by the shared contract tests. It is intended for visualization and debugging, not as a serialization format.
 
 ## The Queue ADT
 
@@ -237,7 +237,7 @@ Contract details:
 
 `QueueArrayList` inserts new elements at index 0 and removes from the end of the used range; enqueueing therefore shifts all existing elements. `QueueCircularArray` uses wrapping `head` and `tail` indices and compacts the elements into FIFO order when resizing. `QueueLinkedList` uses header and trailer sentinels, enqueueing before the trailer and dequeueing after the header.
 
-All queue implementations override `toString()` to display elements from front to rear, for example `[1, 2, 3]`; an empty queue is shown as `[]`. This is a convenience for visualization and debugging, not part of the `Queue` contract.
+All queue implementations override `toString()` to display elements from front to rear, for example `[1, 2, 3]`; an empty queue is shown as `[]`. This canonical representation is part of the `Queue` contract and is covered by the shared contract tests. It is intended for visualization and debugging, not as a serialization format.
 
 ## The List ADT
 
@@ -277,7 +277,7 @@ Contract details:
 
 `ListLinkedList` uses header and trailer sentinels. Appending inserts before the trailer in constant time, while any other index requires walking from the header, so indexed access is linear. Once a node has been located, inserting or removing it is constant time.
 
-Both implementations override `toString()` to display elements from first to last, for example `[1, 2, 3]`; an empty list is shown as `[]`. This is a convenience for visualization and debugging, not part of the `List` contract.
+Both implementations override `toString()` to display elements from first to last, for example `[1, 2, 3]`; an empty list is shown as `[]`. This canonical representation is part of the `List` contract and is covered by the shared contract tests. It is intended for visualization and debugging, not as a serialization format.
 
 ## The Map ADT
 
@@ -320,7 +320,7 @@ Contract details:
 
 `MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. Removal copies the in-order successor into a node with two children and then deletes the successor from the right subtree. A `size` field is updated by `put`, `remove` and `clear`, so `size()` is O(1).
 
-All three implementations override `toString()` to display the mappings, for example `{1=one, 2=two}`; an empty map is shown as `{}`. This is a convenience for visualization and debugging, not part of the `Map` contract.
+All three implementations override `toString()` to display the mappings, for example `{1=one, 2=two}`; an empty map is shown as `{}`. The entry order follows `keys()`, and this canonical representation is part of the `Map` contract and is covered by the shared contract tests. It is intended for visualization and debugging, not as a serialization format.
 
 ## Tests
 
@@ -336,6 +336,7 @@ The test suite is organized around the Stack, Queue, List and Map contracts:
 - `MapContractTest` contains the Map behavioral tests and is implementation-independent.
 - `MapArrayListTest`, `MapHashTableTest` and `MapBinarySearchTreeTest` run the Map suite against each implementation.
 - `MapHashTableTest` adds collision, chain-removal and `Integer.MIN_VALUE` hash tests, and `MapBinarySearchTreeTest` adds the ascending-key test.
+- Each contract suite also checks the canonical `toString()` representation, including the empty case and the representation after mutations.
 - The randomized tests compare each implementation against a reference model from the JDK, using a fixed seed for reproducibility: `java.util.ArrayDeque` for Stack and Queue, `java.util.ArrayList` for List, and `java.util.HashMap` for Map.
 
 Run all tests with:

@@ -181,4 +181,22 @@ abstract class StackContractTest {
         }
         assertTrue(stack.isEmpty());
     }
+
+    @Test
+    void toStringUsesCanonicalRepresentation() {
+        Stack<Integer> stack = newStack();
+
+        assertEquals("[]", stack.toString());
+
+        stack.push(1);
+        stack.push(2);
+        stack.push(3);
+        assertEquals("[3, 2, 1]", stack.toString());
+
+        stack.pop();
+        assertEquals("[2, 1]", stack.toString());
+
+        stack.clear();
+        assertEquals("[]", stack.toString());
+    }
 }

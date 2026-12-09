@@ -15,14 +15,14 @@ import com.brunomnsilva.adt.list.List;
  * provide {@link Object#equals} and {@link Object#hashCode}, or a natural
  * ordering.</p>
  *
- * <p><b>String representation:</b> by convention, implementations display the
- * mappings as {@code {key=value, key=value}}, for example
- * {@code {1=one, 2=two}}. Each entry renders the key, then {@code =}, then the
- * value; entries are separated by {@code ", "}, and an empty map is
- * represented as {@code {}}. The entry order follows the implementation's
- * {@link #keys()} order and is not part of the contract. This representation
- * is intended for visualization and debugging, not for serialization or
- * parsing, and it is not part of the behavioral contract.</p>
+ * <p><b>String representation:</b> implementations must display the mappings
+ * as {@code {key=value, key=value}}, for example {@code {1=one, 2=two}}. Each
+ * entry renders the key, then {@code =}, then the value; entries are separated
+ * by {@code ", "}, and an empty map is represented as {@code {}}. The entry
+ * order must match the order returned by {@link #keys()} for the same map
+ * state; the order itself remains implementation-defined. This canonical
+ * representation is part of the contract; it is intended for visualization and
+ * debugging, not for serialization or parsing.</p>
  *
  * @param <K> the type of keys
  * @param <V> the type of values

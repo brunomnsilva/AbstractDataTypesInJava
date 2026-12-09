@@ -275,6 +275,38 @@ abstract class MapContractTest {
         }
     }
 
+    @Test
+    void toStringUsesCanonicalRepresentation() {
+        Map<Integer, String> map = newMap();
+
+        assertEquals("{}", map.toString());
+
+        map.put(1, "one");
+        map.put(2, "two");
+        assertEquals(expectedString(map), map.toString());
+
+        map.remove(1);
+        assertEquals(expectedString(map), map.toString());
+
+        map.clear();
+        assertEquals("{}", map.toString());
+    }
+
+    private static String expectedString(Map<Integer, String> map) {
+        List<Integer> keys = map.keys();
+        List<String> values = map.values();
+        StringBuilder result = new StringBuilder("{");
+
+        for (int i = 0; i < keys.size(); i++) {
+            if (i > 0) {
+                result.append(", ");
+            }
+            result.append(keys.get(i)).append("=").append(values.get(i));
+        }
+
+        return result.append("}").toString();
+    }
+
     private static java.util.List<Integer> sortedKeys(Map<Integer, String> map) {
         java.util.List<Integer> result = asJavaList(map.keys());
         result.sort(null);

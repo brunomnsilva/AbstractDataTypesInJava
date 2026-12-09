@@ -9,13 +9,13 @@ import java.util.NoSuchElementException;
  * Duplicate elements are allowed. The contract does not expose capacity or
  * internal storage.</p>
  *
- * <p><b>String representation:</b> by convention, implementations display the
- * queue from front to rear, for example {@code [1, 2, 3]}. The leftmost
- * element is the front of the queue, which is the next element returned by
+ * <p><b>String representation:</b> implementations must display the queue
+ * from front to rear, for example {@code [1, 2, 3]}. The leftmost element is
+ * the front of the queue, which is the next element returned by
  * {@link #dequeue()}, and the rightmost element is the rear. Elements are
  * separated by {@code ", "}; an empty queue is represented as {@code []}.
- * This representation is intended for visualization and debugging, not for
- * serialization or parsing, and it is not part of the behavioral contract.</p>
+ * This canonical representation is part of the contract; it is intended for
+ * visualization and debugging, not for serialization or parsing.</p>
  *
  * @param <E> the type of elements stored in the queue
  */
