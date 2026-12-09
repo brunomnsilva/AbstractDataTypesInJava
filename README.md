@@ -301,7 +301,8 @@ Contract details:
 - Because nothing can be stored as `null`, a `null` result from `get`, `remove` or `put` unambiguously means "absent" or "no previous value".
 - `keys()` and `values()` return copies: later changes to the map are not reflected in them.
 - The order of `keys()` and `values()` is unspecified and differs per implementation.
-- Depending on the implementation, keys must provide `equals` and `hashCode`, or a natural ordering.
+- Keys must provide `equals` and `hashCode` implementations that are consistent with each other: equal keys must have equal hash codes. These are preconditions; implementations do not validate them.
+- `MapBinarySearchTree` additionally requires `Comparable` keys whose ordering is consistent with `equals`.
 
 ## Map implementations and complexity
 
@@ -318,7 +319,7 @@ Contract details:
 
 `MapHashTable` distributes entries over an array of buckets using `Math.floorMod(key.hashCode(), buckets.length)`, with separate chaining inside each bucket. The table doubles when the load factor exceeds 0.75, rehashing every entry. Average operations are constant time, but degrade to linear when many keys collide. `keys()` returns bucket order.
 
-`MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. Removal copies the in-order successor into a node with two children and then deletes the successor from the right subtree. A `size` field is updated by `put`, `remove` and `clear`, so `size()` is O(1).
+`MapBinarySearchTree` is an unbalanced binary search tree ordered by `compareTo`; its keys must be `Comparable` with an ordering consistent with `equals`. Lookups follow the tree from the root, costing O(h); a degenerate tree built from sorted keys degrades to O(n), which motivates balancing as a follow-up topic. Its in-order traversal returns the keys in ascending order — stronger than the contract requires. Removal copies the in-order successor into a node with two children and then deletes the successor from the right subtree. A `size` field is updated by `put`, `remove` and `clear`, so `size()` is O(1).
 
 All three implementations override `toString()` to display the mappings, for example `{1=one, 2=two}`; an empty map is shown as `{}`. The entry order follows `keys()`, and this canonical representation is part of the `Map` contract and is covered by the shared contract tests. It is intended for visualization and debugging, not as a serialization format.
 

@@ -11,9 +11,18 @@ import com.brunomnsilva.adt.list.List;
  *
  * <p>Implementations of this contract do not accept {@code null} keys or
  * {@code null} values. The contract does not expose capacity or internal
- * storage. Depending on the underlying data structure, keys may also need to
- * provide {@link Object#equals} and {@link Object#hashCode}, or a natural
- * ordering.</p>
+ * storage.</p>
+ *
+ * <p>Keys are subject to the following preconditions. Implementations do not
+ * validate them; behavior is unspecified if they are violated.</p>
+ *
+ * <ul>
+ *   <li>{@code equals} and {@code hashCode} must be consistent: equal keys
+ *   must have equal hash codes.</li>
+ *   <li>Implementations that order keys additionally require
+ *   {@code compareTo} to be consistent with {@code equals}: it must return
+ *   zero exactly when the keys are equal.</li>
+ * </ul>
  *
  * <p><b>String representation:</b> implementations must display the mappings
  * as {@code {key=value, key=value}}, for example {@code {1=one, 2=two}}. Each

@@ -17,8 +17,8 @@ import java.util.Arrays;
  * {@code keys()} and {@code values()} return the entries in bucket order.</p>
  *
  * <p>Because lookups rely on hashing, keys must implement both
- * {@link Object#equals} and {@link Object#hashCode}, consistently with each
- * other.</p>
+ * {@link Object#equals} and {@link Object#hashCode} consistently with each
+ * other. This is a precondition; the table does not validate it.</p>
  *
  * <p>{@code clear()} resets the table to the initial 16 buckets. Space usage
  * is O(n + capacity).</p>

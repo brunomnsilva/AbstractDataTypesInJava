@@ -7,10 +7,12 @@ import com.brunomnsilva.adt.list.ListArrayList;
  * Binary-search-tree {@link Map} implementation.
  *
  * <p>Keys are compared with their natural ordering, so keys must be
- * {@link Comparable}. {@code put}, {@code get}, {@code remove} and
- * {@code containsKey} follow the tree from the root, comparing the search key
- * with each node key: O(h), where {@code h} is the tree height, which degrades
- * to O(n) when the tree is degenerate.</p>
+ * {@link Comparable}, and {@code compareTo} must be consistent with
+ * {@link Object#equals}: it must return zero exactly when the keys are equal.
+ * This is a precondition; the tree does not validate it. {@code put},
+ * {@code get}, {@code remove} and {@code containsKey} follow the tree from the
+ * root, comparing the search key with each node key: O(h), where {@code h} is
+ * the tree height, which degrades to O(n) when the tree is degenerate.</p>
  *
  * <p>An in-order traversal yields the keys in ascending order, which is
  * stronger than the order required by the {@link Map} contract. Removal copies
