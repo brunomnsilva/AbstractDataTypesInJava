@@ -9,6 +9,7 @@ ADT contracts and implementations live under `com.brunomnsilva.adt.*`; runnable 
 ## Table of contents
 
 - [Requirements](#requirements)
+- [Using the library](#using-the-library)
 - [Build, test and run](#build-test-and-run)
 - [Project layout](#project-layout)
 - [The Stack ADT](#the-stack-adt)
@@ -20,14 +21,38 @@ ADT contracts and implementations live under `com.brunomnsilva.adt.*`; runnable 
 - [The Map ADT](#the-map-adt)
 - [Map implementations and complexity](#map-implementations-and-complexity)
 - [Tests](#tests)
+- [Publishing](#publishing)
 - [Roadmap](#roadmap)
+- [License](#license)
 
 ## Requirements
 
 - JDK 21
 - Maven 3.9+ or the included Maven Wrapper
 
-The build targets Java 21 through `maven.compiler.release` in `pom.xml`.
+The build targets Java 21 through `maven.compiler.release` in the module POMs.
+
+## Using the library
+
+The ADT library is published as `com.brunomnsilva:adt` and requires Java 21. It has no runtime dependencies.
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>com.brunomnsilva</groupId>
+    <artifactId>adt</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+Gradle:
+
+```groovy
+implementation("com.brunomnsilva:adt:1.0.0")
+```
+
+The published artifact contains only the `com.brunomnsilva.adt` library. The demos and consoles in the `programs` module are not published.
 
 ## Build, test and run
 
@@ -113,6 +138,7 @@ java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.map
 ## Project layout
 
 ```text
+LICENSE.txt                        MIT license
 pom.xml                            aggregator for the multi-module build
 adt/
 ├── pom.xml                        library artifact: com.brunomnsilva:adt
@@ -353,6 +379,28 @@ Run all tests with:
 
 The contract tests use only the public `Stack`, `Queue`, `List` and `Map` interfaces, so they do not depend on internal arrays, nodes or capacity.
 
+## Publishing
+
+The library is published manually from the `adt` module:
+
+```bash
+./mvnw -pl adt clean deploy -Dgpg.keyname=<key>
+```
+
+This builds the main, sources and Javadoc jars, signs them, and uploads a validated bundle to the Maven Central Portal. With `central.autoPublish=false`, the release is completed manually in the portal.
+
+Deployment requires:
+
+- a `central` server entry in `~/.m2/settings.xml`
+- a GPG key available to Maven
+- `gpg.keyname` passed on the command line or defined in settings
+
+For a local install without signing, use `./mvnw -pl adt install -Dgpg.skip=true`.
+
 ## Roadmap
 
 The `Stack`, `Queue`, `List` and `Map` topics are complete, each with a contract, alternative implementations, shared behavioral tests, a comparison demo and an interactive console. The `Set` topic would be the natural next step, using the same structure.
+
+## License
+
+Released under the MIT License. See [LICENSE.txt](LICENSE.txt).
