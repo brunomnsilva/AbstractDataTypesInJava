@@ -37,14 +37,14 @@ Using the Maven Wrapper:
 ./mvnw clean test
 ```
 
-On Windows use `mvnw.cmd` instead of `./mvnw`.
+On Windows use `mvnw.cmd` instead of `./mvnw`, and `;` instead of `:` in classpaths.
 
 Compile and run the Stack demo:
 
 ```bash
 ./mvnw compile
-java -cp target/classes com.brunomnsilva.program.stack.StackDemo
-java -cp target/classes com.brunomnsilva.program.stack.StackDemo 200000
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.stack.StackDemo
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.stack.StackDemo 200000
 ```
 
 `StackDemo` accepts an optional element count (default: 100,000). It prints a small LIFO example and then compares `StackArrayList` and `StackLinkedList` using push/pop timings, the stack size, the top value, a checksum and the final empty state. The demo also verifies that all elements are popped in LIFO order.
@@ -54,7 +54,7 @@ Timings are indicative only: they include JIT warm-up effects, boxing and memory
 Run the interactive console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.stack.StackConsole
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.stack.StackConsole
 ```
 
 `StackConsole` lets you choose an implementation and then interactively push, pop, peek and clear elements. The current stack and its size are shown after every operation.
@@ -62,8 +62,8 @@ java -cp target/classes com.brunomnsilva.program.stack.StackConsole
 Run the queue demo:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.queue.QueueDemo
-java -cp target/classes com.brunomnsilva.program.queue.QueueDemo 20000
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.queue.QueueDemo
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.queue.QueueDemo 20000
 ```
 
 `QueueDemo` accepts an optional element count (default: 10,000) and compares `QueueArrayList`, `QueueCircularArray` and `QueueLinkedList`. Timings are indicative; in particular, `QueueArrayList` shifts elements on every enqueue.
@@ -71,7 +71,7 @@ java -cp target/classes com.brunomnsilva.program.queue.QueueDemo 20000
 Run the interactive queue console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.queue.QueueConsole
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.queue.QueueConsole
 ```
 
 `QueueConsole` lets you choose an implementation and then enqueue, dequeue, inspect the front and clear elements. The current queue and its size are shown after every operation.
@@ -79,8 +79,8 @@ java -cp target/classes com.brunomnsilva.program.queue.QueueConsole
 Run the list demo:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.list.ListDemo
-java -cp target/classes com.brunomnsilva.program.list.ListDemo 20000
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.list.ListDemo
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.list.ListDemo 20000
 ```
 
 `ListDemo` accepts an optional element count (default: 10,000) and compares `ListArrayList` and `ListLinkedList`. It times appending, indexed access and removing from the front. Timings are indicative; in particular, `ListLinkedList` has to walk its nodes to reach an index.
@@ -88,7 +88,7 @@ java -cp target/classes com.brunomnsilva.program.list.ListDemo 20000
 Run the interactive list console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.list.ListConsole
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.list.ListConsole
 ```
 
 `ListConsole` lets you choose an implementation and then append, insert, read, replace, remove and clear elements by index. The current list and its size are shown after every operation.
@@ -96,8 +96,8 @@ java -cp target/classes com.brunomnsilva.program.list.ListConsole
 Run the map demo:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.map.MapDemo
-java -cp target/classes com.brunomnsilva.program.map.MapDemo 20000
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.map.MapDemo
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.map.MapDemo 20000
 ```
 
 `MapDemo` accepts an optional entry count (default: 10,000) and compares `MapArrayList`, `MapHashTable` and `MapBinarySearchTree`. It inserts, reads and removes the same shuffled keys in all three, which keeps the comparison fair and keeps the binary search tree from degenerating into a chain. It also prints the key order each implementation produces for the same insertion sequence.
@@ -105,7 +105,7 @@ java -cp target/classes com.brunomnsilva.program.map.MapDemo 20000
 Run the interactive map console:
 
 ```bash
-java -cp target/classes com.brunomnsilva.program.map.MapConsole
+java -cp adt/target/classes:programs/target/classes com.brunomnsilva.program.map.MapConsole
 ```
 
 `MapConsole` lets you choose `MapArrayList`, `MapHashTable` or `MapBinarySearchTree`, and then put, get, remove, check whether a key is present, list the keys and values, and clear the map. The current map and its size are shown after every operation.
@@ -113,27 +113,52 @@ java -cp target/classes com.brunomnsilva.program.map.MapConsole
 ## Project layout
 
 ```text
-src/main/java/com/brunomnsilva/
-├── adt/
-│   ├── stack/
-│   │   ├── Stack.java              ADT contract
-│   │   ├── StackArrayList.java     array-based implementation
-│   │   └── StackLinkedList.java    linked-node implementation
-│   ├── queue/
-│   │   ├── Queue.java              FIFO ADT contract
-│   │   ├── QueueArrayList.java     array implementation with head insertion
-│   │   ├── QueueCircularArray.java circular array implementation
-│   │   └── QueueLinkedList.java    doubly-linked list with sentinels
-│   ├── list/
-│   │   ├── List.java               index-based ADT contract
-│   │   ├── ListArrayList.java      array-based implementation
-│   │   └── ListLinkedList.java     doubly-linked list with sentinels
-│   └── map/
-│       ├── Map.java                key-value ADT contract
-│       ├── MapArrayList.java       array-based implementation
-│       ├── MapHashTable.java       hash table with separate chaining
-│       └── MapBinarySearchTree.java binary search tree implementation
-└── program/
+pom.xml                            aggregator for the multi-module build
+adt/
+├── pom.xml                        library artifact: com.brunomnsilva:adt
+└── src/
+    ├── main/java/com/brunomnsilva/adt/
+    │   ├── stack/
+    │   │   ├── Stack.java              ADT contract
+    │   │   ├── StackArrayList.java     array-based implementation
+    │   │   └── StackLinkedList.java    linked-node implementation
+    │   ├── queue/
+    │   │   ├── Queue.java              FIFO ADT contract
+    │   │   ├── QueueArrayList.java     array implementation with head insertion
+    │   │   ├── QueueCircularArray.java circular array implementation
+    │   │   └── QueueLinkedList.java    doubly-linked list with sentinels
+    │   ├── list/
+    │   │   ├── List.java               index-based ADT contract
+    │   │   ├── ListArrayList.java      array-based implementation
+    │   │   └── ListLinkedList.java     doubly-linked list with sentinels
+    │   └── map/
+    │       ├── Map.java                key-value ADT contract
+    │       ├── MapArrayList.java       array-based implementation
+    │       ├── MapHashTable.java       hash table with separate chaining
+    │       └── MapBinarySearchTree.java binary search tree implementation
+    └── test/java/com/brunomnsilva/adt/
+        ├── stack/
+        │   ├── StackContractTest.java      shared behavioral tests
+        │   ├── StackArrayListTest.java     runs the contract against the array implementation
+        │   └── StackLinkedListTest.java    runs the contract against the linked implementation
+        ├── queue/
+        │   ├── QueueContractTest.java      shared behavioral tests
+        │   ├── QueueArrayListTest.java     runs the contract against the head-insertion array
+        │   ├── QueueCircularArrayTest.java runs the contract against the circular array
+        │   └── QueueLinkedListTest.java    runs the contract against the linked list
+        ├── list/
+        │   ├── ListContractTest.java       shared behavioral tests
+        │   ├── ListArrayListTest.java      runs the contract against the array implementation
+        │   └── ListLinkedListTest.java     runs the contract against the linked implementation
+        └── map/
+            ├── MapContractTest.java            shared behavioral tests
+            ├── MapArrayListTest.java           runs the contract against the array implementation
+            ├── MapHashTableTest.java           runs the contract against the hash table
+            └── MapBinarySearchTreeTest.java  runs the contract against the binary search tree
+
+programs/
+├── pom.xml                        runnable client programs; not published
+└── src/main/java/com/brunomnsilva/program/
     ├── stack/
     │   ├── StackDemo.java          side-by-side comparison
     │   └── StackConsole.java       interactive console
@@ -146,26 +171,6 @@ src/main/java/com/brunomnsilva/
     └── map/
         ├── MapDemo.java            side-by-side comparison
         └── MapConsole.java         interactive console
-
-src/test/java/com/brunomnsilva/adt/
-├── stack/
-│   ├── StackContractTest.java      shared behavioral tests
-│   ├── StackArrayListTest.java     runs the contract against the array implementation
-│   └── StackLinkedListTest.java    runs the contract against the linked implementation
-├── queue/
-│   ├── QueueContractTest.java      shared behavioral tests
-│   ├── QueueArrayListTest.java     runs the contract against the head-insertion array
-│   ├── QueueCircularArrayTest.java runs the contract against the circular array
-│   └── QueueLinkedListTest.java    runs the contract against the linked list
-├── list/
-│   ├── ListContractTest.java       shared behavioral tests
-│   ├── ListArrayListTest.java      runs the contract against the array implementation
-│   └── ListLinkedListTest.java     runs the contract against the linked implementation
-└── map/
-    ├── MapContractTest.java            shared behavioral tests
-    ├── MapArrayListTest.java           runs the contract against the array implementation
-    ├── MapHashTableTest.java           runs the contract against the hash table
-    └── MapBinarySearchTreeTest.java  runs the contract against the binary search tree
 ```
 
 ## The Stack ADT
