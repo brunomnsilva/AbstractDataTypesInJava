@@ -6,6 +6,15 @@ An ADT describes *what* a collection does, independently of *how* it is implemen
 
 ADT contracts and implementations live under `com.brunomnsilva.adt.*`; runnable programs live under `com.brunomnsilva.program.*`.
 
+> [!NOTE]
+> **Student practice:** the [student branch](https://github.com/brunomnsilva/AbstractDataTypesInJava/tree/student) contains the same contracts and tests with the implementation method bodies stubbed out.
+>
+> ```bash
+> git clone -b student https://github.com/brunomnsilva/AbstractDataTypesInJava.git
+> ```
+>
+> In an existing clone, run `git checkout student`. See [`STUDENT.md`](https://github.com/brunomnsilva/AbstractDataTypesInJava/blob/student/STUDENT.md) on that branch for the task list and IntelliJ IDEA instructions.
+
 ## Table of contents
 
 - [Requirements](#requirements)
