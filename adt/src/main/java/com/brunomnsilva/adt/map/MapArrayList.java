@@ -1,24 +1,9 @@
 package com.brunomnsilva.adt.map;
 
 import com.brunomnsilva.adt.list.List;
-import com.brunomnsilva.adt.list.ListArrayList;
-
-import java.util.Arrays;
 
 /**
  * Array-based {@link Map} implementation.
- *
- * <p>Entries are stored in a single array. Looking up a key scans the used
- * range and compares keys with {@link Object#equals}, so {@code put},
- * {@code get}, {@code remove} and {@code containsKey} are O(n). {@code keys()}
- * and {@code values()} return the entries in insertion order.</p>
- *
- * <p>The array starts with capacity 100 and doubles when full. After a
- * removal, if the array is at most 25% occupied, its capacity is halved, but
- * never below the initial capacity. {@code clear()} nulls the used slots so
- * that removed entries can be garbage-collected, then shrinks the array back
- * to the initial capacity. Space usage is O(n); the array may retain unused
- * slots.</p>
  *
  * @param <K> the type of keys
  * @param <V> the type of values
@@ -38,91 +23,47 @@ public class MapArrayList<K, V> implements Map<K, V> {
 
     @Override
     public V put(K key, V value) {
-        if(key == null) throw new IllegalArgumentException("This map does not accept null keys.");
-        if(value == null) throw new IllegalArgumentException("This map does not accept null values.");
-
-        int index = indexOf(key);
-        if(index >= 0) {
-            V previous = entries[index].value;
-            entries[index].value = value;
-            return previous;
-        }
-
-        ensureCapacity();
-
-        entries[size] = new Entry<>(key, value);
-        size++;
-        return null;
+        throw new UnsupportedOperationException("TODO: implement put");
     }
 
     @Override
     public V get(K key) {
-        if(key == null) throw new IllegalArgumentException("This map does not accept null keys.");
-
-        int index = indexOf(key);
-        return index >= 0 ? entries[index].value : null;
+        throw new UnsupportedOperationException("TODO: implement get");
     }
 
     @Override
     public V remove(K key) {
-        if(key == null) throw new IllegalArgumentException("This map does not accept null keys.");
-
-        int index = indexOf(key);
-        if(index < 0) return null;
-
-        V value = entries[index].value;
-        // Close the gap by shifting the following entries to the left.
-        for (int i = index; i < size - 1; i++) {
-            entries[i] = entries[i + 1];
-        }
-        entries[size - 1] = null;
-        size--;
-        shrink();
-        return value;
+        throw new UnsupportedOperationException("TODO: implement remove");
     }
 
     @Override
     public boolean containsKey(K key) {
-        if(key == null) throw new IllegalArgumentException("This map does not accept null keys.");
-
-        return indexOf(key) >= 0;
+        throw new UnsupportedOperationException("TODO: implement containsKey");
     }
 
     @Override
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("TODO: implement size");
     }
 
     @Override
     public boolean isEmpty() {
-        return size == 0;
+        throw new UnsupportedOperationException("TODO: implement isEmpty");
     }
 
     @Override
     public void clear() {
-        Arrays.fill(entries, 0, size, null);
-        size = 0;
-        if(entries.length > INITIAL_CAPACITY) {
-            entries = Arrays.copyOf(entries, INITIAL_CAPACITY);
-        }
+        throw new UnsupportedOperationException("TODO: implement clear");
     }
 
     @Override
     public List<K> keys() {
-        List<K> result = new ListArrayList<>();
-        for (int i = 0; i < size; i++) {
-            result.add(entries[i].key);
-        }
-        return result;
+        throw new UnsupportedOperationException("TODO: implement keys");
     }
 
     @Override
     public List<V> values() {
-        List<V> result = new ListArrayList<>();
-        for (int i = 0; i < size; i++) {
-            result.add(entries[i].value);
-        }
-        return result;
+        throw new UnsupportedOperationException("TODO: implement values");
     }
 
     /**
@@ -140,35 +81,6 @@ public class MapArrayList<K, V> implements Map<K, V> {
             }
         }
         return result.append("}").toString();
-    }
-
-    /**
-     * Returns the position of a key in the used range, or -1 if it is absent.
-     * Keys are never {@code null}.
-     */
-    private int indexOf(K key) {
-        for (int i = 0; i < size; i++) {
-            if(entries[i].key.equals(key)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    private void ensureCapacity() {
-        if(size >= entries.length) {
-            entries = Arrays.copyOf(entries, entries.length * 2);
-        }
-    }
-
-    /**
-     * Halves the capacity when the array is at most 25% occupied, never
-     * going below the initial capacity.
-     */
-    private void shrink() {
-        if(entries.length > INITIAL_CAPACITY && size <= entries.length / 4) {
-            entries = Arrays.copyOf(entries, Math.max(INITIAL_CAPACITY, entries.length / 2));
-        }
     }
 
     /**

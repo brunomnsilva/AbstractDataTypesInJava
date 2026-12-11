@@ -1,17 +1,7 @@
 package com.brunomnsilva.adt.stack;
 
-import java.util.NoSuchElementException;
-
 /**
  * Linked-list {@link Stack} implementation.
- *
- * <p>Each element is stored in a node that references the element below it.
- * Pushing and popping only update the {@code top} reference, so both are
- * constant time and no resizing is required. Space usage is O(n), with one
- * node per element.</p>
- *
- * <p>{@code clear()} simply drops the {@code top} reference, letting the
- * garbage collector reclaim the chain.</p>
  *
  * @param <E> the type of elements stored in the stack
  */
@@ -27,44 +17,32 @@ public class StackLinkedList<E> implements Stack<E> {
 
     @Override
     public void push(E element) {
-        if(element == null) throw new IllegalArgumentException("This stack does not accept null elements.");
-
-        top = new Node<>(element, top);
-        size++;
+        throw new UnsupportedOperationException("TODO: implement push");
     }
 
     @Override
     public E pop() {
-        if(isEmpty()) throw new NoSuchElementException("The stack is empty.");
-
-        E element = top.element;
-        top = top.next;
-        size--;
-
-        return element;
+        throw new UnsupportedOperationException("TODO: implement pop");
     }
 
     @Override
     public E peek() {
-        if(isEmpty()) throw new NoSuchElementException("The stack is empty.");
-
-        return top.element;
+        throw new UnsupportedOperationException("TODO: implement peek");
     }
 
     @Override
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("TODO: implement size");
     }
 
     @Override
     public boolean isEmpty() {
-        return top == null;
+        throw new UnsupportedOperationException("TODO: implement isEmpty");
     }
 
     @Override
     public void clear() {
-        top = null;
-        size = 0;
+        throw new UnsupportedOperationException("TODO: implement clear");
     }
 
     /**

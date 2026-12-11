@@ -1,19 +1,7 @@
 package com.brunomnsilva.adt.queue;
 
-import java.util.NoSuchElementException;
-
 /**
- * Doubly-linked {@link Queue} implementation with header and trailer
- * sentinels.
- *
- * <p>Elements are enqueued before the trailer and dequeued after the header.
- * The sentinels remove the need for special cases when enqueueing into an
- * empty queue or dequeueing the last element. Enqueueing and dequeueing only
- * update links, so both are O(1) and no resizing is required.</p>
- *
- * <p>{@code clear()} reconnects the header to the trailer, letting the
- * garbage collector reclaim the chain. Space usage is O(n), with one node per
- * element.</p>
+ * Doubly-linked {@link Queue} implementation with header and trailer sentinels.
  *
  * @param <E> the type of elements stored in the queue
  */
@@ -33,48 +21,32 @@ public class QueueLinkedList<E> implements Queue<E> {
 
     @Override
     public void enqueue(E element) {
-        if(element == null) throw new IllegalArgumentException("This queue does not accept null elements.");
-
-        Node<E> node = new Node<>(element, trailer.prev, trailer);
-        trailer.prev.next = node;
-        trailer.prev = node;
-        size++;
+        throw new UnsupportedOperationException("TODO: implement enqueue");
     }
 
     @Override
     public E dequeue() {
-        if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
-
-        Node<E> first = header.next;
-        E element = first.element;
-        header.next = first.next;
-        first.next.prev = header;
-        size--;
-        return element;
+        throw new UnsupportedOperationException("TODO: implement dequeue");
     }
 
     @Override
     public E front() {
-        if(isEmpty()) throw new NoSuchElementException("The queue is empty.");
-
-        return header.next.element;
+        throw new UnsupportedOperationException("TODO: implement front");
     }
 
     @Override
     public boolean isEmpty() {
-        return size == 0;
+        throw new UnsupportedOperationException("TODO: implement isEmpty");
     }
 
     @Override
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("TODO: implement size");
     }
 
     @Override
     public void clear() {
-        header.next = trailer;
-        trailer.prev = header;
-        size = 0;
+        throw new UnsupportedOperationException("TODO: implement clear");
     }
 
     /**

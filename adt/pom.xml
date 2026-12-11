@@ -10,38 +10,13 @@
     <packaging>jar</packaging>
 
     <name>Abstract Data Types in Java</name>
-    <description>A dependency-free Java 21 library of abstract data types with multiple implementations and shared behavioral contracts, designed for teaching data structures.</description>
-    <url>https://github.com/brunomnsilva/AbstractDataTypesInJava</url>
+    <description>Student exercise version of the ADT library.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <junit.version>5.14.4</junit.version>
-        <!-- Publish manually in the Central Portal; use -Dcentral.autoPublish=true for CI. -->
-        <central.autoPublish>false</central.autoPublish>
     </properties>
-
-    <licenses>
-        <license>
-            <name>MIT License</name>
-            <url>https://opensource.org/license/mit/</url>
-        </license>
-    </licenses>
-
-    <developers>
-        <developer>
-            <name>Bruno Silva</name>
-            <email>brunomnsilva@gmail.com</email>
-            <organization>brunomnsilva</organization>
-            <organizationUrl>https://www.brunomnsilva.com</organizationUrl>
-        </developer>
-    </developers>
-
-    <scm>
-        <connection>scm:git:git://github.com/brunomnsilva/AbstractDataTypesInJava.git</connection>
-        <developerConnection>scm:git:ssh://github.com:brunomnsilva/AbstractDataTypesInJava.git</developerConnection>
-        <url>https://github.com/brunomnsilva/AbstractDataTypesInJava/tree/master</url>
-    </scm>
 
     <dependencies>
         <dependency>
@@ -80,66 +55,6 @@
                                     <version>[21,)</version>
                                 </requireJavaVersion>
                             </rules>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Publishes the release bundle to the Maven Central Portal. -->
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.12.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>central</publishingServerId>
-                    <deploymentName>${project.artifactId}-${project.version}</deploymentName>
-                    <autoPublish>${central.autoPublish}</autoPublish>
-                    <waitUntil>validated</waitUntil>
-                </configuration>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar-no-fork</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.2</version>
-                <executions>
-                    <execution>
-                        <id>attach-javadocs</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.2.8</version>
-                <executions>
-                    <execution>
-                        <id>sign-artifacts</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>sign</goal>
-                        </goals>
-                        <configuration>
-                            <keyname>${gpg.keyname}</keyname>
                         </configuration>
                     </execution>
                 </executions>
