@@ -20,6 +20,9 @@ public class StackLinkedList<E> implements Stack<E> {
     private Node<E> top;
     private int size;
 
+    /**
+     * Creates an empty stack.
+     */
     public StackLinkedList() {
         top = null;
         size = 0;

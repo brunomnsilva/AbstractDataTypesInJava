@@ -28,6 +28,9 @@ public class QueueCircularArray<E> implements Queue<E> {
     private int tail;
     private int size;
 
+    /**
+     * Creates an empty queue with the initial capacity of 100.
+     */
     @SuppressWarnings("unchecked")
     public QueueCircularArray() {
         elements = (E[])new Object[INITIAL_CAPACITY];

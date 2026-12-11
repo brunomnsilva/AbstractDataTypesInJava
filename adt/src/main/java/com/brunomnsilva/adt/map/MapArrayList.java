@@ -30,6 +30,9 @@ public class MapArrayList<K, V> implements Map<K, V> {
     private Entry<K, V>[] entries;
     private int size;
 
+    /**
+     * Creates an empty map with the initial capacity of 100.
+     */
     @SuppressWarnings("unchecked")
     public MapArrayList() {
         entries = (Entry<K, V>[])new Entry<?, ?>[INITIAL_CAPACITY];

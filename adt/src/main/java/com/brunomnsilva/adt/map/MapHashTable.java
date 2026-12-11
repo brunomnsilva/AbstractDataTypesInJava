@@ -34,6 +34,9 @@ public class MapHashTable<K, V> implements Map<K, V> {
     private Node<K, V>[] buckets;
     private int size;
 
+    /**
+     * Creates an empty hash table with 16 buckets.
+     */
     @SuppressWarnings("unchecked")
     public MapHashTable() {
         buckets = (Node<K, V>[])new Node<?, ?>[INITIAL_CAPACITY];

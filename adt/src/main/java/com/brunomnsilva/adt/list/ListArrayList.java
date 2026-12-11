@@ -25,6 +25,9 @@ public class ListArrayList<E> implements List<E> {
     private E[] elements;
     private int size;
 
+    /**
+     * Creates an empty list with the initial capacity of 100.
+     */
     @SuppressWarnings("unchecked")
     public ListArrayList() {
         elements = (E[])new Object[INITIAL_CAPACITY];

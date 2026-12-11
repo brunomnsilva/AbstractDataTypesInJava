@@ -24,6 +24,9 @@ public class StackArrayList<E> implements Stack<E> {
     private E[] elements;
     private int size;
 
+    /**
+     * Creates an empty stack with the initial capacity of 100.
+     */
     @SuppressWarnings("unchecked")
     public StackArrayList() {
         elements = (E[])new Object[INITIAL_CAPACITY];

@@ -31,6 +31,9 @@ public class MapBinarySearchTree<K extends Comparable<? super K>, V> implements 
     private BSTNode<K, V> root;
     private int size;
 
+    /**
+     * Creates an empty binary search tree.
+     */
     public MapBinarySearchTree() {
         root = null;
         size = 0;

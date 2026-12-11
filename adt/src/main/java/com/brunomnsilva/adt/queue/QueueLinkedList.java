@@ -23,6 +23,9 @@ public class QueueLinkedList<E> implements Queue<E> {
     private final Node<E> trailer;
     private int size;
 
+    /**
+     * Creates an empty queue.
+     */
     public QueueLinkedList() {
         header = new Node<>(null, null, null);
         trailer = new Node<>(null, null, null);

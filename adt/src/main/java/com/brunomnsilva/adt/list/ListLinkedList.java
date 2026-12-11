@@ -22,6 +22,9 @@ public class ListLinkedList<E> implements List<E> {
     private final Node<E> trailer;
     private int size;
 
+    /**
+     * Creates an empty list.
+     */
     public ListLinkedList() {
         header = new Node<>(null, null, null);
         trailer = new Node<>(null, null, null);

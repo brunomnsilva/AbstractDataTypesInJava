@@ -27,6 +27,9 @@ public class QueueArrayList<E> implements Queue<E> {
     private E[] elements;
     private int size;
 
+    /**
+     * Creates an empty queue with the initial capacity of 100.
+     */
     @SuppressWarnings("unchecked")
     public QueueArrayList() {
         elements = (E[])new Object[INITIAL_CAPACITY];
